@@ -1,0 +1,598 @@
+
+/* ========== Skin: Qt Fusion ==========
+   Look taken from the public Qt documentation: the QPalette color roles and the Fusion gallery
+   screenshots (doc.qt.io/qt-6/qpalette.html, /gallery.html, /qtquickcontrols-fusion.html).
+   All rules are written for this theme; no Qt or third-party code is used.
+   Only paint changes here: sizes, spacing and layout belong to the base above. */
+:root {
+  /* QPalette roles */
+  --qt-window: #ececec;
+  --qt-view: #ffffff;
+  --qt-group: #e5e5e5;
+  --qt-outline: #a8a8a8;
+  --qt-control-line: #8f8f8f;
+  --qt-etch: rgb(255 255 255 / 85%); /* the light half of an etched line */
+  --qt-edge: rgb(255 255 255 / 90%); /* inner edge along the top of raised parts */
+  --qt-highlight: #2a72a8; /* Fusion's own #308cc6 gives white text only 3.7:1 */
+  --qt-highlight-line: #1d5480;
+  --qt-on-highlight: #ffffff;
+  --qt-on-highlight-2: #f0f7fc;
+  --qt-button: linear-gradient(#fdfdfd, #e8e8e8);
+  --qt-button-hover: linear-gradient(#ffffff, #f2f2f2);
+  --qt-button-down: linear-gradient(#cfcfcf, #d9d9d9);
+  --qt-default: linear-gradient(#f6fbfe, #cbdfee);
+  --qt-default-hover: linear-gradient(#ffffff, #d9e9f4);
+  --qt-default-down: linear-gradient(#b3cbdc, #c2d7e6);
+  --qt-default-text: #12374f;
+  --qt-bar: linear-gradient(#f5f5f5, #e2e2e2);
+  --qt-header: linear-gradient(#fafafa, #ebebeb);
+  --qt-groove: linear-gradient(#a2a2a2, #b8b8b8);
+  --qt-groove-on: linear-gradient(#235f8d, #3583bb);
+  --qt-thumb: linear-gradient(#ffffff, #e2e2e2);
+  --qt-sunken: inset 0 1px 2px rgb(0 0 0 / 14%);
+  --qt-tip: #ffffdc; /* the classic Qt tool tip */
+  --qt-scroll-groove: #dedede;
+  --qt-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12'%3E%3Cpath d='M2 8h6L5 4.5Z' fill='%23444'/%3E%3C/svg%3E");
+  --qt-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12'%3E%3Cpath d='M2 4.5h6L5 8Z' fill='%23444'/%3E%3C/svg%3E");
+  --qt-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M8 2v6L4.5 5Z' fill='%23444'/%3E%3C/svg%3E");
+  --qt-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M4.5 2v6L8 5Z' fill='%23444'/%3E%3C/svg%3E");
+  --qt-triangle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5h7L7 9.5Z'/%3E%3C/svg%3E");
+  /* Base variables */
+  --cc-hover: #e4edf4;
+  --cc-hover-line: #b9cfdf;
+  --cc-select: #c8dbe9; /* pale: only rows that also turn their text white get the solid one */
+  --cc-select-line: #7ba4c3;
+  --cc-line: var(--qt-outline);
+  --cc-control: #f2f2f2;
+  --cc-control-line: var(--qt-control-line);
+  --cc-category: #1a1a1a;
+  --cc-heading: #1a1a1a;
+  --cc-link: #1f5f90;
+  --cc-quiet: #757575;
+  --cc-icon-2: #6d4a9c;
+  --cc-icon-3: #9a5200;
+  --qt-icon-4: #2f6f2f;
+  --app-scrollbar-thumb: #a0a0a0;
+  --app-scrollbar-thumb-hover: #7c7c7c;
+}
+:root.dark {
+  --qt-window: #323232;
+  --qt-view: #252525;
+  --qt-group: #2c2c2c;
+  --qt-outline: #191919;
+  --qt-control-line: #161616;
+  --qt-etch: rgb(255 255 255 / 9%);
+  --qt-edge: rgb(255 255 255 / 13%);
+  --qt-highlight: #2b6499;
+  --qt-highlight-line: #17405f;
+  --qt-button: linear-gradient(#494949, #3b3b3b);
+  --qt-button-hover: linear-gradient(#545454, #454545);
+  --qt-button-down: linear-gradient(#262626, #2d2d2d);
+  --qt-default: linear-gradient(#3f6e94, #2c5474);
+  --qt-default-hover: linear-gradient(#4a7ba2, #356084);
+  --qt-default-down: linear-gradient(#22455f, #2a4e6a);
+  --qt-default-text: #ffffff;
+  --qt-bar: linear-gradient(#3d3d3d, #303030);
+  --qt-header: linear-gradient(#3e3e3e, #333333);
+  --qt-groove: linear-gradient(#161616, #202020);
+  --qt-groove-on: linear-gradient(#25557f, #3b78ad);
+  --qt-sunken: inset 0 1px 2px rgb(0 0 0 / 45%), 0 1px rgb(255 255 255 / 9%);
+  --qt-tip: #46463c;
+  --qt-scroll-groove: #2a2a2a;
+  --qt-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12'%3E%3Cpath d='M2 8h6L5 4.5Z' fill='%23ccc'/%3E%3C/svg%3E");
+  --qt-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12'%3E%3Cpath d='M2 4.5h6L5 8Z' fill='%23ccc'/%3E%3C/svg%3E");
+  --qt-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M8 2v6L4.5 5Z' fill='%23ccc'/%3E%3C/svg%3E");
+  --qt-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M4.5 2v6L8 5Z' fill='%23ccc'/%3E%3C/svg%3E");
+  --cc-hover: #33414d;
+  --cc-hover-line: #4a6275;
+  --cc-select: #2f4a61;
+  --cc-select-line: #5b89ad;
+  --cc-line: var(--qt-outline);
+  --cc-control-line: var(--qt-control-line);
+  --cc-control: #414141;
+  --qt-thumb: linear-gradient(#d6d6d6, #b2b2b2);
+  --cc-category: #ececec;
+  --cc-heading: #ececec;
+  --cc-link: #85bdea;
+  --cc-quiet: #9a9a9a;
+  --cc-icon-2: #c0a0e2;
+  --cc-icon-3: #e0a468;
+  --qt-icon-4: #8cc78c;
+  --app-scrollbar-thumb: #6c6c6c;
+  --app-scrollbar-thumb-hover: #8a8a8a;
+}
+
+/* ---------- Highlight: solid blue with contrasting text ----------
+   Text, muted text and status colors are switched through their variables on the row itself, so
+   everything inside it follows, whatever class it uses. */
+[data-sidebar-row][aria-current],
+[data-sidebar-row]:active:not(:has(button:active)),
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"][data-active="true"],
+:is(
+  [data-slot="menu-item"],
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"],
+  [data-slot="menu-sub-trigger"],
+  [data-slot="select-item"],
+  [data-slot="combobox-item"],
+  [data-slot="command-item"]
+)[data-highlighted],
+[data-slot="menu-sub-trigger"][data-popup-open],
+[data-context-menu] button:is(:hover, :focus, [aria-expanded="true"]),
+[data-settings-page-scroll] button[aria-current="true"] {
+  --cc-select: var(--qt-highlight);
+  --cc-select-line: var(--qt-highlight-line);
+  --cc-link: #d3e9fa;
+  --cc-quiet: #e3eef6;
+  --foreground: var(--qt-on-highlight);
+  --muted-foreground: var(--qt-on-highlight-2);
+  --sidebar-foreground: var(--qt-on-highlight);
+  --sidebar-muted-foreground: var(--qt-on-highlight-2);
+  --warning-foreground: #ffe3a3;
+  --error-foreground: #ffdcd7;
+  --info-foreground: #d3e9fa;
+  --success-foreground: #d9f2d3;
+  --destructive-foreground: var(--qt-on-highlight);
+  --ring: #ffffff;
+  --contrast-ring: #ffffff;
+  --contrast-foreground: var(--qt-on-highlight);
+  --contrast-muted-foreground: var(--qt-on-highlight-2);
+  --contrast-secondary-label: var(--qt-on-highlight-2);
+  --contrast-icon-muted: var(--qt-on-highlight-2);
+  --contrast-placeholder: var(--qt-on-highlight-2);
+  --contrast-accent: rgb(255 255 255 / 20%);
+  --contrast-accent-foreground: var(--qt-on-highlight);
+  --contrast-popover-foreground: var(--qt-on-highlight);
+  --contrast-sidebar-foreground: var(--qt-on-highlight);
+  --contrast-sidebar-muted-foreground: var(--qt-on-highlight-2);
+  --contrast-command-highlight: var(--qt-highlight);
+  --control-icon-color: var(--qt-on-highlight);
+  color: var(--qt-on-highlight) !important;
+}
+:is(
+  [data-slot="menu-item"],
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"],
+  [data-slot="menu-sub-trigger"],
+  [data-slot="command-item"]
+)[data-highlighted],
+[data-slot="menu-sub-trigger"][data-popup-open],
+[data-context-menu] button:is(:hover, :focus, [aria-expanded="true"]),
+[data-settings-page-scroll] button[aria-current="true"] {
+  /* !important: the context menu sets inline colors. An image: the command palette's own
+     background color is an important layered rule, which nothing here can override. */
+  background: linear-gradient(var(--qt-highlight), var(--qt-highlight)) !important;
+}
+/* Key caps darken the blue instead of paling it, so their text keeps its contrast. */
+[data-highlighted] [data-slot="kbd"] {
+  background: rgb(0 0 0 / 18%);
+}
+/* Internal: the settings list fades the logo of a provider that is off. */
+[data-settings-page-scroll] button[aria-current="true"] [class~="opacity-50"] {
+  opacity: 1;
+}
+[data-sidebar-row][aria-current]:hover {
+  box-shadow: inset 0 0 0 1px var(--qt-highlight-line), inset 0 0 0 2px rgb(255 255 255 / 35%) !important;
+}
+[data-sidebar-row]:focus-visible {
+  outline: none;
+}
+:is(
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"],
+  [data-slot="menu-sub-trigger"],
+  [data-slot="command-item"]
+),
+[data-context-menu] button {
+  border-radius: 0 !important;
+}
+
+/* ---------- Raised controls ---------- */
+/* Internal: the variant's utility class tells a button apart; its data-slot varies with what it
+   opens (menu-trigger, popover-trigger, dialog-action...). */
+:is(button, a)[class~="border-input"] {
+  border-color: var(--qt-control-line) !important;
+  background-image: var(--qt-button);
+  background-clip: border-box;
+}
+:is(button, a)[class~="border-input"]:hover {
+  background-image: var(--qt-button-hover);
+}
+:is(button, a)[class~="border-input"]:not(:focus-visible) {
+  box-shadow: inset 0 1px var(--qt-edge) !important;
+}
+:is(button, a):is([class~="border-input"], [class~="bg-primary"], [class~="bg-destructive"])::before {
+  box-shadow: none !important;
+}
+:is(button, a)[class~="border-input"]:is(:active, [data-pressed], [data-popup-open]),
+[data-slot="toggle"]:is(:active, [data-pressed]),
+[data-chat-header] button[aria-pressed="true"] {
+  background-color: transparent !important;
+  background-image: var(--qt-button-down);
+}
+:is(button, a)[class~="border-input"]:is(:active, [data-pressed], [data-popup-open]):not(:focus-visible),
+[data-slot="toggle"]:is(:active, [data-pressed]):not(:focus-visible),
+[data-chat-header] button[aria-pressed="true"]:not(:focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--qt-control-line), inset 0 2px 2px rgb(0 0 0 / 16%) !important;
+}
+/* The default button: Fusion tints it with the highlight and gives it a blue outline. */
+:is(button, a):is([class~="bg-primary"], [class~="bg-message-action"]) {
+  --control-icon-color: var(--qt-default-text);
+  border: 1px solid var(--qt-highlight);
+  background: var(--qt-default);
+  color: var(--qt-default-text);
+}
+:is(button, a):is([class~="bg-primary"], [class~="bg-message-action"]):hover {
+  background: var(--qt-default-hover);
+}
+:is(button, a):is([class~="bg-primary"], [class~="bg-message-action"]):is(:active, [data-pressed]) {
+  background: var(--qt-default-down);
+}
+:is(button, a):is([class~="bg-primary"], [class~="bg-message-action"]):not(:focus-visible) {
+  box-shadow: inset 0 1px var(--qt-edge) !important;
+}
+:is(button, a):is([class~="bg-primary"], [class~="bg-message-action"]):focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring), inset 0 0 0 3px var(--qt-view) !important;
+}
+button[class~="bg-message-action"]:disabled {
+  border-color: var(--qt-control-line);
+  background: var(--qt-button);
+  color: var(--muted-foreground);
+}
+[data-slot="button"][class~="bg-destructive"] {
+  background-image: linear-gradient(rgb(255 255 255 / 10%), transparent);
+}
+/* Stop takes the place of Send, so it gets the same outline and inner edge. */
+[data-chat-composer-form] button[class~="bg-destructive/90"] {
+  background-image: linear-gradient(rgb(255 255 255 / 14%), transparent);
+}
+[data-chat-composer-form] button[class~="bg-destructive/90"]:not(:focus-visible) {
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 30%), inset 0 2px rgb(255 255 255 / 22%) !important;
+}
+/* Flat (auto-raise) tool buttons show a frame only under the pointer. */
+[data-slot="button"][class~="border-transparent"]:hover:not(:focus-visible, [class~="bg-destructive"]) {
+  background-color: transparent;
+  background-image: var(--qt-button-hover);
+  box-shadow: inset 0 0 0 1px var(--qt-outline);
+}
+/* Combo boxes: a small solid arrow instead of a chevron. */
+[data-slot="select-trigger"][class~="border-input"] [data-slot="select-icon"] > svg,
+button[class~="border-input"] > svg.lucide-chevron-down {
+  background: currentcolor;
+  opacity: 0.85;
+  mask: var(--qt-triangle) center / 14px no-repeat;
+}
+[data-slot="select-trigger"][class~="border-input"] [data-slot="select-icon"] > svg > *,
+button[class~="border-input"] > svg.lucide-chevron-down > * {
+  display: none;
+}
+
+/* ---------- Tabs: raised pages of a tab widget; the open one joins the page below ---------- */
+[data-active-tab] {
+  border-radius: 2px 2px 0 0;
+  background: none !important;
+}
+[data-active-tab]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px 0 -3px;
+  border: 1px solid var(--qt-outline);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background: var(--qt-header);
+  box-shadow: inset 0 1px var(--qt-edge);
+}
+[data-active-tab="false"]::after {
+  inset-block-start: 3px;
+  background: linear-gradient(var(--qt-group), color-mix(in srgb, var(--qt-group) 92%, #000));
+}
+[data-active-tab="false"]:hover::after {
+  background: var(--qt-button-hover);
+}
+[data-active-tab="true"]::after {
+  background: var(--qt-view);
+}
+[data-selected-tab]::after {
+  box-shadow: inset 0 2px var(--qt-highlight);
+}
+
+/* ---------- Switches, check boxes ---------- */
+[data-slot="switch"] {
+  outline-color: var(--qt-control-line);
+  background: var(--qt-groove);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 22%);
+}
+[data-slot="switch"][data-checked] {
+  outline-color: var(--qt-highlight-line);
+  background: var(--qt-groove-on);
+}
+[data-slot="switch-thumb"] {
+  background: var(--qt-thumb) !important;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 38%) !important;
+}
+[data-slot="checkbox"] {
+  border-radius: 2px;
+  border-color: var(--qt-control-line);
+  box-shadow: var(--qt-sunken);
+}
+[data-slot="checkbox-indicator"] {
+  border-radius: 2px;
+}
+
+/* ---------- Sliders: a thin groove filled with the highlight, and a square handle ---------- */
+.settings-slider::-webkit-slider-runnable-track {
+  border-radius: 1px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 14%)),
+    linear-gradient(
+      to right,
+      var(--qt-highlight) 0 var(--settings-slider-fill-position),
+      var(--qt-scroll-groove) var(--settings-slider-fill-position) 100%
+    );
+  box-shadow: inset 0 0 0 1px var(--qt-control-line);
+}
+.settings-slider::-webkit-slider-thumb {
+  border: 1px solid var(--qt-control-line);
+  border-radius: 2px;
+  background: var(--qt-button);
+  box-shadow: inset 0 1px var(--qt-edge), 0 1px 1px rgb(0 0 0 / 20%);
+}
+.settings-slider:is(:hover, :active)::-webkit-slider-thumb {
+  background: var(--qt-button-hover);
+  transform: none;
+}
+
+/* ---------- Sunken fields ---------- */
+[data-slot="input-control"][class~="border-input"],
+[data-slot="input-group"][class~="border-input"],
+[data-slot="textarea-control"][class~="border-input"],
+[data-slot="composer-host"] {
+  border-radius: 2px;
+  background-color: var(--qt-view);
+}
+:is(
+    [data-slot="input-control"],
+    [data-slot="input-group"],
+    [data-slot="textarea-control"]
+  )[class~="border-input"]:not(:focus-within) {
+  border-color: var(--qt-control-line);
+  box-shadow: var(--qt-sunken);
+}
+:is(
+    [data-slot="input-control"],
+    [data-slot="input-group"],
+    [data-slot="textarea-control"]
+  )[class~="border-input"]::before {
+  box-shadow: none !important;
+}
+
+/* ---------- Bars: window color with a slight gradient ---------- */
+[data-chat-header],
+[data-right-panel-tabbar],
+[data-slot="sidebar-inner"] > div > [class*="h-[var(--workspace-topbar-height)]"],
+[data-app-modal] [data-workspace-area="settings"] > header {
+  background-image: var(--qt-bar) !important;
+}
+[data-chat-header] {
+  box-shadow: inset 0 1px var(--qt-edge);
+}
+[data-slot="sidebar-inner"] > div > [class*="h-[var(--workspace-topbar-height)]"] {
+  box-shadow: inset 0 1px var(--qt-edge), inset 0 -1px var(--qt-outline);
+}
+[data-app-modal] [data-workspace-area="settings"] > header {
+  border-color: var(--qt-outline);
+  box-shadow: inset 0 1px var(--qt-edge);
+}
+
+/* ---------- Sidebar: a white tree view inside the grey window ---------- */
+[data-slot="sidebar-inner"] {
+  background-color: var(--qt-window);
+  background-image: none;
+}
+[data-slot="sidebar-inner"] [role="presentation"]:has(> [data-slot="scroll-area-viewport"]) {
+  background-color: var(--qt-view);
+  box-shadow: inset 0 1px var(--qt-outline);
+}
+[data-slot="sidebar-inner"] [data-sidebar="footer"] {
+  background-image: var(--qt-bar);
+  box-shadow: inset 0 1px var(--qt-edge);
+}
+/* Groups look like the header sections of a tree view. */
+[data-project-folder],
+[data-testid="sidebar-working-header"] > *,
+[data-testid="sidebar-snoozed-header"] > *,
+[data-testid="sidebar-settled-header"] > * {
+  border-radius: 0 !important;
+  background-color: transparent;
+  background-image: var(--qt-header);
+  box-shadow: inset 0 1px var(--qt-edge), inset 0 0 0 1px var(--border);
+}
+[data-project-folder]:hover,
+[data-testid="sidebar-snoozed-header"] > :hover,
+[data-testid="sidebar-settled-header"] > :hover {
+  background-image: var(--qt-button-hover);
+}
+[data-project-folder]:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+
+/* ---------- Settings: group boxes ---------- */
+[data-workspace-area="settings-nav"] {
+  background-color: var(--qt-view);
+  border-color: var(--qt-outline);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"] {
+  border-radius: 0;
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:not([data-active="true"]) {
+  color: var(--sidebar-foreground);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:hover > span {
+  text-decoration: none;
+}
+[data-workspace-area="settings-nav"] div:has(> [role="group"]):nth-of-type(4) svg {
+  color: var(--qt-icon-4);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"][data-active="true"] > svg.lucide {
+  color: var(--qt-on-highlight) !important;
+}
+/* Search results carry a faded icon and a second line. */
+[data-workspace-area="settings-nav"] [class~="text-sidebar-muted-foreground/75"] {
+  color: var(--sidebar-muted-foreground);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"][data-active="true"] * {
+  color: inherit;
+  opacity: 1;
+}
+[data-workspace-area="settings-nav"] h3 {
+  font-weight: 600;
+}
+[data-app-modal] [data-workspace-area="settings"] {
+  background-color: var(--qt-window);
+}
+[data-settings-page-scroll] [data-slot="settings-group"][class~="border"] {
+  border-color: color-mix(in srgb, var(--qt-outline) 75%, transparent);
+  background-color: var(--qt-group);
+  box-shadow: 0 1px var(--qt-etch) !important;
+}
+/* Etched separators: a dark line with a light one under it. */
+[data-settings-page-scroll] [data-slot="settings-group"][class~="border"] > :not(:first-child) {
+  border-color: color-mix(in srgb, var(--qt-outline) 60%, transparent);
+}
+[data-settings-page-scroll] [data-slot="settings-group"][class~="border"] > [data-slot="settings-row"]:not(:first-child, :hover) {
+  box-shadow: inset 0 1px var(--qt-etch);
+}
+
+/* ---------- Popups ---------- */
+[data-context-menu] {
+  border-color: var(--qt-control-line);
+  border-radius: 2px !important;
+}
+[data-context-menu],
+[data-slot="popover-popup"],
+[data-slot="menu-popup"],
+[data-slot="select-popup"] > *,
+[data-slot="combobox-popup"] {
+  box-shadow: inset 0 1px var(--qt-edge), 2px 2px 4px rgb(0 0 0 / 28%) !important;
+}
+[data-context-menu-separator],
+[data-slot="menu-separator"],
+[data-slot="select-separator"] {
+  background: var(--qt-outline) !important;
+  box-shadow: 0 1px var(--qt-etch);
+}
+[data-slot="tooltip-popup"] {
+  --popover: var(--qt-tip);
+  background: var(--qt-tip) !important;
+  border-color: var(--qt-control-line) !important;
+}
+[data-slot="tooltip-popup"]::before {
+  box-shadow: none !important;
+}
+[data-slot="tooltip-popup"] [class~="text-error"] {
+  color: var(--error-foreground);
+}
+[data-slot="tooltip-popup"] [class~="text-warning"] {
+  color: var(--warning-foreground);
+}
+[data-slot="dialog-popup"]:not([data-app-modal]),
+[data-slot="alert-dialog-popup"],
+[data-slot="command-dialog-popup"] {
+  background: var(--qt-window) !important;
+}
+
+/* ---------- Chat ---------- */
+/* Internal: outcome lines such as "Stopped by user", faded by the app to 3.8:1. */
+span[class~="whitespace-pre-wrap"][class~="opacity-70"] {
+  opacity: 0.85;
+}
+[data-thread-details-card] {
+  background: var(--qt-window) !important;
+  box-shadow: inset 0 1px var(--qt-edge) !important;
+}
+[data-slot="composer-host"]:not(:focus-within) {
+  box-shadow: var(--qt-sunken) !important;
+}
+
+/* ---------- Scrollbars: visible, with groove, handle and arrow buttons ---------- */
+::-webkit-scrollbar-track {
+  background-color: var(--qt-scroll-groove);
+}
+::-webkit-scrollbar-track:vertical {
+  box-shadow: inset 1px 0 color-mix(in srgb, var(--qt-outline) 70%, transparent);
+}
+::-webkit-scrollbar-track:horizontal {
+  box-shadow: inset 0 1px color-mix(in srgb, var(--qt-outline) 70%, transparent);
+}
+::-webkit-scrollbar-thumb,
+.chat-markdown pre::-webkit-scrollbar-thumb {
+  border: 1px solid var(--qt-control-line);
+  border-radius: 1px;
+}
+::-webkit-scrollbar-thumb:vertical {
+  background: linear-gradient(to right, #fafafa, #dadada);
+}
+::-webkit-scrollbar-thumb:horizontal,
+.chat-markdown pre::-webkit-scrollbar-thumb {
+  background: linear-gradient(#fafafa, #dadada);
+}
+::-webkit-scrollbar-thumb:vertical:hover {
+  background: linear-gradient(to right, #ffffff, #ececec);
+}
+::-webkit-scrollbar-thumb:horizontal:hover {
+  background: linear-gradient(#ffffff, #ececec);
+}
+.dark ::-webkit-scrollbar-thumb:vertical {
+  background: linear-gradient(to right, #707070, #585858);
+}
+.dark ::-webkit-scrollbar-thumb:horizontal,
+.dark .chat-markdown pre::-webkit-scrollbar-thumb {
+  background: linear-gradient(#707070, #585858);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #858585;
+}
+::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid color-mix(in srgb, var(--qt-outline) 70%, transparent);
+  background: var(--qt-window) center / auto no-repeat;
+}
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: var(--qt-up);
+}
+::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: var(--qt-down);
+}
+::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  background-image: var(--qt-left);
+}
+::-webkit-scrollbar-button:single-button:horizontal:increment {
+  background-image: var(--qt-right);
+}
+/* The app's overlay scrollbars hide until used; Fusion's never do. */
+[data-slot="scroll-area-scrollbar"] {
+  opacity: 1 !important;
+  background-color: var(--qt-scroll-groove);
+}
+[data-slot="scroll-area-thumb"] {
+  border-radius: 1px;
+}
+
+/* ---------- Windows high contrast ---------- */
+@media (forced-colors: active) {
+  *,
+  ::before {
+    background-image: none !important;
+  }
+  [data-slot="switch"][data-checked] {
+    background: Highlight !important;
+  }
+  [data-slot="switch-thumb"] {
+    background: ButtonText !important;
+  }
+  [data-slot="switch"][data-checked] [data-slot="switch-thumb"] {
+    background: HighlightText !important;
+  }
+}

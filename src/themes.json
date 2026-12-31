@@ -1,0 +1,8 @@
+[
+  { "source": "basic", "id": "compact-basic", "name": "Basic" },
+  { "source": "visa", "id": "compact-win7", "name": "Visa" },
+  { "source": "pane", "id": "compact-win10", "name": "Pane" },
+  { "source": "fruit", "id": "compact-macos", "name": "Fruit" },
+  { "source": "garden", "id": "compact-gnome", "name": "Garden" },
+  { "source": "fusion", "id": "compact-qt-fusion", "name": "Fusion" }
+]

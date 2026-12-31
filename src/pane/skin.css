@@ -1,0 +1,296 @@
+/* ==================== Skin: Windows 10/11 ====================
+   Windows 10: flat fills, square corners, 1px borders, Explorer selection, thin scrollbars.
+   Windows 11: Acrylic on menus and popups, a Mica-like sidebar, 2-4px radii on controls.
+   Follows Microsoft's design guidance (Acrylic, Mica, typography, focus visuals). Some color values
+   come from the color tables of WinUI 2 (https://github.com/microsoft/microsoft-ui-xaml, MIT
+   License, Copyright (c) Microsoft Corporation); no code was copied.
+   The fonts are the base's: Segoe UI with corrected line metrics. */
+:root {
+  /* Explorer: hover has no outline, the selection has one. */
+  --cc-hover: #e5f3ff;
+  --cc-hover-line: transparent;
+  --cc-select: #cce8ff;
+  --cc-select-line: #99d1ff;
+  --cc-line: #cccccc;
+  --cc-control: #f0f0f0;
+  --cc-control-line: #868686;
+  --cc-category: #1b1b1b;
+  --cc-heading: #1b1b1b;
+  --cc-link: #0063b1;
+  --cc-quiet: #666666;
+  --cc-icon-2: #744da9;
+  --cc-icon-3: #a84300;
+  --success-foreground: #0f7b0f;
+  --app-scrollbar-thumb: #8a8a8a;
+  --app-scrollbar-thumb-hover: #5d5d5d;
+  --w-accent: #0078d4;
+  --w-green: #0f7b0f;
+  --w-control-hover: #e5f1fb;
+  --w-control-hover-line: #0078d4;
+  --w-press: #cce4f7;
+  --w-press-line: #005499;
+  --w-menu-hover: rgb(0 0 0 / 9%);
+  --w-popup-line: #a0a0a0;
+  --w-popup-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  --w-smoke: rgb(0 0 0 / 30%);
+  /* Mica is opaque: a neutral base with a trace of color, as if taken from a blue wallpaper. */
+  --w-mica: radial-gradient(140% 55% at 0 0, #e4edf8, transparent), linear-gradient(#eff2f6, #f3f3f3);
+  /* Acrylic: blur, tint and a faint grain, over what lies behind a popup. */
+  --w-tint: rgb(252 252 252 / 88%);
+  --w-solid: #fcfcfc;
+  --w-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .22 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root.dark {
+  --cc-hover: #383838;
+  --cc-hover-line: transparent;
+  --cc-select: #4d4d4d;
+  --cc-select-line: #777777;
+  --cc-line: #454545;
+  --cc-control: #333333;
+  --cc-control-line: #8a8a8a;
+  --cc-category: #ffffff;
+  --cc-heading: #ffffff;
+  --cc-link: #76d1ff;
+  --cc-quiet: #a6a6a6;
+  --cc-icon-2: #c9a8f0;
+  --cc-icon-3: #f7a35c;
+  --success-foreground: #6ccb5f;
+  --app-scrollbar-thumb: #7d7d7d;
+  --app-scrollbar-thumb-hover: #b0b0b0;
+  --w-accent: #4cc2ff;
+  --w-green: #6ccb5f;
+  --w-control-hover: #454545;
+  --w-control-hover-line: #b8b8b8;
+  --w-press: #5c5c5c;
+  --w-press-line: #d0d0d0;
+  --w-menu-hover: rgb(255 255 255 / 14%);
+  --w-popup-line: #5c5c5c;
+  --w-popup-shadow: 0 4px 14px rgb(0 0 0 / 50%);
+  --w-smoke: rgb(0 0 0 / 45%);
+  --w-mica: radial-gradient(140% 55% at 0 0, #1f2935, transparent), linear-gradient(#20242a, #202020);
+  --w-tint: rgb(44 44 44 / 96%);
+  --w-solid: #2c2c2c;
+}
+
+/* ---------- Mica: the sidebar ---------- */
+[data-slot="sidebar-inner"],
+[data-workspace-area="settings-nav"] {
+  background: var(--w-mica);
+}
+
+/* ---------- Acrylic: menus, popups and the command palette ---------- */
+.dropdown-glass:not([data-thread-details-card], :has([data-thread-details-panel="popover"])),
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"] {
+  /* Highlights are neutral in both Windows versions. */
+  --accent: var(--w-menu-hover);
+  --contrast-accent: var(--w-menu-hover);
+  background: var(--w-noise), var(--w-tint) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(125%) !important;
+  backdrop-filter: blur(30px) saturate(125%) !important;
+}
+/* Key caps keep their own solid face, so they stay readable over anything. */
+:is(.dropdown-glass, [data-slot="command-dialog-popup"]) [data-slot="kbd"] {
+  background: var(--w-solid);
+  box-shadow: inset 0 0 0 1px var(--cc-line);
+}
+/* Solid at 100% glass opacity in Settings > Appearance, where the app sets the blur to 0px. (An
+   attribute selector on the root's style would double the style work of every scroll frame.) */
+@container style(--glass-blur: 0px) {
+  .dropdown-glass:not([data-thread-details-card], :has([data-thread-details-panel="popover"])),
+  [data-slot="command-dialog-popup"],
+  [data-slot="command-overlay-popup"] {
+    background: var(--w-solid) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .dropdown-glass:not([data-thread-details-card], :has([data-thread-details-panel="popover"])),
+  [data-slot="command-dialog-popup"],
+  [data-slot="command-overlay-popup"] {
+    background: var(--w-solid) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  [data-slot="sidebar-inner"],
+  [data-workspace-area="settings-nav"] {
+    background: var(--sidebar);
+  }
+}
+@media (forced-colors: active) {
+  .dropdown-glass:not([data-thread-details-card], :has([data-thread-details-panel="popover"])),
+  [data-slot="command-dialog-popup"],
+  [data-slot="command-overlay-popup"] {
+    background: Canvas !important;
+  }
+}
+[data-slot="menu-popup"],
+[data-slot="preview-card-popup"],
+[data-slot="toast-popup"],
+[data-slot="select-popup"],
+[data-slot="select-popup"] > .dropdown-glass,
+[data-slot="combobox-popup"],
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"],
+.dropdown-glass:not([data-thread-details-card], :has([data-thread-details-panel="popover"])) {
+  border-color: var(--w-popup-line) !important;
+  border-radius: 4px !important;
+  box-shadow: var(--w-popup-shadow) !important;
+}
+[data-context-menu="true"] {
+  outline: none !important;
+}
+/* These two are wrappers around, or inside, the surface that already has the shadow. */
+[data-slot="select-popup"],
+[data-slot="combobox-popup"] {
+  box-shadow: none !important;
+}
+[data-slot="tooltip-popup"] {
+  border-radius: 2px !important;
+}
+/* Windows dims what is behind a dialog ("smoke") and does not blur it. */
+.dialog-backdrop {
+  background: var(--w-smoke);
+}
+/* The palette closes on a click beside it, like Windows search, so nothing is dimmed. */
+[data-slot="command-dialog-backdrop"] {
+  background: transparent;
+}
+[data-slot="dialog-popup"],
+[data-slot="alert-dialog-popup"] {
+  border-radius: 4px !important;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%) !important;
+}
+[data-slot="menu-item"][data-highlighted]:not([data-variant="destructive"]),
+[data-slot="select-item"][data-highlighted],
+[data-slot="combobox-item"][data-highlighted] {
+  background-color: var(--w-menu-hover) !important;
+}
+
+/* ---------- Controls ---------- */
+[data-slot="select-trigger"],
+[data-slot="input-control"] {
+  border-radius: 2px;
+}
+:is(button, a)[class~="border-input"]:hover,
+[data-slot="button"][class~="border-input"]:hover,
+[data-slot="select-trigger"][class~="border-input"]:hover {
+  background-color: var(--w-control-hover);
+  border-color: var(--w-control-hover-line);
+}
+:is(button, a)[class~="border-input"]:is(:active, [data-pressed]),
+[data-slot="button"][class~="border-input"]:is(:active, [data-pressed]),
+[data-slot="select-trigger"][class~="border-input"]:is(:active, [data-popup-open]) {
+  background-color: var(--w-press);
+  border-color: var(--w-press-line);
+}
+[data-slot="toggle"][data-pressed] {
+  box-shadow: inset 0 0 0 1px var(--cc-select-line);
+}
+/* The Windows toggle: an outlined track with a dark knob when off, a filled one when on. */
+[data-slot="switch"] {
+  border-radius: 99px;
+  outline-color: var(--cc-control-line);
+}
+[data-slot="switch"]:not([data-checked]) {
+  background-color: var(--background);
+  outline-color: var(--muted-foreground);
+}
+[data-slot="switch"]:not([data-checked]):hover {
+  background-color: var(--cc-control);
+}
+[data-slot="switch-thumb"] {
+  border-radius: 99px !important;
+  scale: 0.82;
+  transform-origin: center;
+  box-shadow: none;
+}
+[data-slot="switch"]:hover > [data-slot="switch-thumb"] {
+  scale: 0.95;
+}
+[data-slot="switch"]:not([data-checked]) > [data-slot="switch-thumb"] {
+  background-color: var(--muted-foreground);
+}
+[data-slot="switch"]:focus-visible {
+  outline-color: var(--ring);
+}
+/* The field in use has a heavier accent line at the bottom. */
+[data-slot="composer-host"]:focus-within::after,
+[data-chat-composer-main-surface]:focus-within::after {
+  border-bottom-width: 2px;
+}
+
+/* ---------- Focus: a 2px accent line with a 1px inner line, and a soft glow ---------- */
+[data-slot="button"]:focus-visible,
+[data-slot="select-trigger"]:focus-visible,
+[data-slot="toggle"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 0;
+  box-shadow:
+    inset 0 0 0 1px var(--background),
+    0 0 6px 3px color-mix(in srgb, var(--w-accent) 35%, transparent) !important;
+}
+
+/* ---------- Scrollbars: a thin line that widens under the pointer ---------- */
+:not(iframe)::-webkit-scrollbar-thumb {
+  background: var(--app-scrollbar-thumb) padding-box;
+  border: 3px solid transparent;
+  border-radius: 0;
+}
+:not(iframe)::-webkit-scrollbar-thumb:is(:hover, :active) {
+  background: var(--app-scrollbar-thumb-hover) padding-box;
+  border-width: 1px;
+}
+[data-slot="scroll-area-scrollbar"][data-orientation="vertical"] {
+  width: 8px;
+  margin-right: 0;
+}
+[data-slot="scroll-area-scrollbar"][data-orientation="horizontal"] {
+  height: 8px;
+  margin-bottom: 0;
+}
+[data-slot="scroll-area-thumb"] {
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-clip: padding-box;
+}
+[data-orientation="vertical"] > [data-slot="scroll-area-thumb"] {
+  border-width: 0 1px 0 4px;
+}
+[data-orientation="horizontal"] > [data-slot="scroll-area-thumb"] {
+  border-width: 4px 0 1px;
+}
+[data-orientation="vertical"]:hover > [data-slot="scroll-area-thumb"] {
+  border-width: 0 1px;
+}
+[data-orientation="horizontal"]:hover > [data-slot="scroll-area-thumb"] {
+  border-width: 1px 0;
+}
+
+/* ---------- Headings and navigation: neutral, semibold; the accent marks the selection ---------- */
+[data-settings-page-scroll] section h2,
+[data-settings-page-scroll] h3[class~="text-base"][class~="font-semibold"],
+[data-workspace-area="settings-nav"] h3,
+[data-project-folder] > span[dir],
+[data-testid="sidebar-working-header"] > * > span:first-child,
+[data-testid="sidebar-snoozed-header"] > * > span:first-child,
+[data-testid="sidebar-settled-header"] > * > span:first-child {
+  font-weight: 600;
+}
+[data-workspace-area="settings-nav"] {
+  --cc-category: var(--w-green); /* the fourth icon group */
+}
+[data-workspace-area="settings-nav"] h3,
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:not([data-active="true"]) {
+  color: var(--sidebar-foreground);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:hover > span {
+  text-decoration: none;
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"][data-active="true"] {
+  box-shadow: inset 3px 0 0 var(--w-accent);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"][data-active="true"]:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}

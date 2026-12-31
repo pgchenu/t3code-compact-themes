@@ -1,0 +1,410 @@
+/* ==================== Garden: a GNOME skin ====================
+   Look only: colors, fonts, corners, shadows and states. Sizes and spacing stay with the base.
+   Follows the GNOME Human Interface Guidelines and the color values that libadwaita documents
+   (developer.gnome.org/hig, gnome.pages.gitlab.gnome.org/libadwaita/doc). Every rule is written
+   for this app; nothing is copied from libadwaita's stylesheet. Adwaita has no blur, so neither
+   has this skin: depth comes from soft shadows and a dimmed page behind dialogs. */
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Adwaita Sans is derived from Inter, which the app bundles, so Windows gets a close match. */
+  --font-sans: "Adwaita Sans", Cantarell, "Inter Variable", "CC Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Adwaita Mono", "CC Mono", Consolas, "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --radius: 6px;
+  --control-radius: 6px;
+  /* Inter's letters are larger than Segoe UI's at the same size. This draws them at Segoe's
+     x-height, so titles are cut where the base cuts them. Line heights do not change. */
+  font-size-adjust: 0.505;
+
+  --g-window: #fafafb;
+  --g-dialog: #fafafb;
+  --g-card: #ffffff;
+  --g-fill: rgb(0 0 6 / 8%); /* a button at rest */
+  --g-fill-hover: rgb(0 0 6 / 13%);
+  --g-fill-press: rgb(0 0 6 / 22%);
+  --g-hover: rgb(0 0 6 / 6%); /* a row or flat button under the pointer */
+  --g-select: rgb(0 0 6 / 12%);
+  --g-select-hover: rgb(0 0 6 / 14%);
+  /* The app's own hover color. Translucent, so it shows on every surface; roles are opaque. */
+  --accent: rgb(0 0 6 / 10%) !important;
+  --g-shade: rgb(0 0 6 / 8%); /* hairlines */
+  --g-border: rgb(0 0 6 / 15%);
+  --g-accent-fill: #1c71d8; /* blue 4: white text on Adwaita's default blue is only 3.7:1 */
+  --g-accent-hover: #1a65c2;
+  --g-accent-press: #1a5fb4;
+  --g-danger-fill: #e01b24;
+  --g-danger-hover: #c01c28;
+  --g-switch-off: #85858c;
+  --g-knob: #ffffff;
+  --g-popover-shadow: 0 1px 4px rgb(0 0 6 / 10%), 0 4px 16px 1px rgb(0 0 6 / 12%);
+  --g-dialog-shadow: 0 2px 8px rgb(0 0 6 / 12%), 0 8px 32px 4px rgb(0 0 6 / 18%);
+  --g-dim: rgb(0 0 6 / 32%);
+
+  --cc-hover: var(--g-hover);
+  --cc-select: var(--g-select);
+  --cc-select-line: transparent;
+  --cc-hover-line: transparent;
+  --cc-line: var(--g-shade);
+  --cc-control: var(--g-fill);
+  --cc-control-line: var(--g-border);
+  --cc-category: var(--foreground);
+  --cc-heading: var(--foreground);
+  --cc-link: #0461be;
+  --cc-quiet: #5e5e64;
+  --cc-icon-2: var(--muted-foreground);
+  --cc-icon-3: var(--muted-foreground);
+  --app-scrollbar-thumb: #8f8f95;
+  --app-scrollbar-thumb-hover: #6b6b71;
+}
+:root.dark {
+  --g-window: #222226;
+  --g-dialog: #36363a;
+  --g-card: #313135;
+  --g-fill: rgb(255 255 255 / 10%);
+  --g-fill-hover: rgb(255 255 255 / 15%);
+  --g-fill-press: rgb(255 255 255 / 25%);
+  --g-hover: rgb(255 255 255 / 7%);
+  --g-select: rgb(255 255 255 / 14%);
+  --g-select-hover: rgb(255 255 255 / 16%);
+  --accent: rgb(255 255 255 / 13%) !important;
+  --g-shade: rgb(255 255 255 / 9%);
+  --g-border: rgb(255 255 255 / 15%);
+  --g-accent-hover: #2a78d6;
+  --g-accent-press: #1a5fb4;
+  --g-danger-fill: #c01c28;
+  --g-danger-hover: #d3212e;
+  --g-switch-off: #8d8d94;
+  --g-popover-shadow: 0 1px 4px rgb(0 0 6 / 30%), 0 4px 16px 1px rgb(0 0 6 / 35%);
+  --g-dialog-shadow: 0 2px 8px rgb(0 0 6 / 40%), 0 8px 32px 4px rgb(0 0 6 / 50%);
+  --g-dim: rgb(0 0 6 / 50%);
+
+  --cc-hover: var(--g-hover);
+  --cc-select: var(--g-select);
+  --cc-select-line: transparent;
+  --cc-hover-line: transparent;
+  --cc-line: var(--g-shade);
+  --cc-control: var(--g-fill);
+  --cc-control-line: var(--g-border);
+  --cc-category: var(--foreground);
+  --cc-heading: var(--foreground);
+  --cc-link: #81d0ff;
+  --cc-quiet: #a3a3aa;
+  --cc-icon-2: var(--muted-foreground);
+  --cc-icon-3: var(--muted-foreground);
+  --app-scrollbar-thumb: #85858c;
+  --app-scrollbar-thumb-hover: #a5a5ac;
+}
+
+code,
+kbd,
+pre,
+.font-mono,
+[style*="font-size: 0"] /* internal: the layers of a Word preview */ {
+  font-size-adjust: none;
+}
+
+/* ---------- Surfaces ---------- */
+[data-slot="dialog-popup"]:not([data-app-modal]),
+[data-slot="alert-dialog-popup"],
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"] {
+  background: var(--g-dialog) !important;
+}
+[data-slot="popover-popup"],
+[data-slot="menu-popup"],
+[data-slot="tooltip-popup"],
+[data-slot="select-popup"],
+[data-slot="combobox-popup"],
+[data-slot="preview-card-popup"],
+[data-position]:where([data-slot="toast-viewport"] > *),
+[data-slot="toast-popup"] {
+  border-color: var(--g-shade) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--g-popover-shadow) !important;
+}
+[data-slot="tooltip-popup"] {
+  border-radius: 6px !important;
+}
+[data-slot="dialog-popup"],
+[data-slot="alert-dialog-popup"],
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"] {
+  border-color: var(--g-shade) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--g-dialog-shadow) !important;
+}
+[data-scroll-to-end]:not(:focus-visible) {
+  border-color: var(--g-shade) !important;
+  box-shadow: var(--g-popover-shadow) !important;
+}
+[data-slot="popover-popup"]:has([data-thread-details-panel="popover"]) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+[data-thread-details-panel="popover"] [data-thread-details-card] {
+  border-color: var(--g-shade) !important;
+  box-shadow: var(--g-popover-shadow) !important;
+}
+[data-context-menu="true"] {
+  border-radius: 8px !important;
+  outline-color: var(--g-shade) !important;
+  box-shadow: var(--g-popover-shadow) !important;
+}
+[data-slot="alert-dialog-footer"] {
+  border-radius: 0 0 9px 9px;
+}
+[data-slot="alert-dialog-backdrop"],
+[data-slot="dialog-backdrop"],
+[data-slot="command-dialog-backdrop"],
+[data-slot="sheet-backdrop"] {
+  background: var(--g-dim) !important;
+}
+[data-thread-details-card],
+[data-user-message-bubble],
+[data-user-message-bubble] > button,
+[data-slot="composer-shell"],
+[data-slot="composer-shell"]::before,
+[data-slot="composer-host"],
+[data-slot="composer-host"]::before,
+[data-chat-composer-main-surface],
+[data-chat-composer-surface],
+[data-slot="settings-group"],
+.chat-markdown-codeblock,
+.chat-markdown pre {
+  border-radius: 8px !important;
+}
+[data-timeline-row-kind] :is([class~="rounded-2xl"], [class~="rounded-xl"]) {
+  border-radius: 8px;
+}
+[data-slot="composer-host"]::after,
+[data-chat-composer-main-surface]::after {
+  border-radius: inherit;
+}
+
+/* ---------- Buttons: a fill and no outline; flat ones get theirs on hover ---------- */
+[data-slot="button"][class~="border-input"],
+[data-slot="select-trigger"][class~="border-input"],
+:is(button, a)[class~="border-input"][class~="bg-popover"] {
+  background-color: var(--g-fill);
+  background-clip: border-box; /* the edge is invisible, so the fill has to reach it to line up */
+  border-color: transparent;
+}
+[data-slot="button"][class~="border-input"]::before,
+[data-slot="select-trigger"][class~="border-input"]::before,
+:is(button, a)[class~="border-input"][class~="bg-popover"]::before {
+  box-shadow: none !important;
+}
+:is(button, a)[class~="border-input"][class~="bg-popover"]:not(:focus-visible) {
+  box-shadow: none;
+}
+[data-slot="button"][class~="border-input"]:hover,
+[data-slot="select-trigger"][class~="border-input"]:hover,
+:is(button, a)[class~="border-input"][class~="bg-popover"]:hover {
+  background-color: var(--g-fill-hover);
+  border-color: transparent;
+}
+[data-slot="button"][class~="border-input"]:active,
+[data-slot="select-trigger"][class~="border-input"]:is(:active, [data-popup-open]),
+:is(button, a)[class~="border-input"][class~="bg-popover"]:is(:active, [data-popup-open]) {
+  background-color: var(--g-fill-press);
+}
+[data-slot="button"][class~="border-transparent"]:not([class*="bg-"]):hover {
+  background-color: var(--g-hover);
+}
+[data-slot="button"][class~="border-transparent"]:not([class*="bg-"]):is(:active, [data-popup-open]) {
+  background-color: var(--g-select-hover);
+}
+[data-slot="toggle"] {
+  border-color: transparent;
+}
+/* Suggested and destructive actions. */
+:is(button, a)[class~="font-medium"][class~="bg-primary"],
+[data-slot="switch"],
+[data-slot="checkbox"],
+[data-slot="radio"] {
+  --primary: var(--g-accent-fill);
+  --primary-foreground: #ffffff;
+}
+:is(button, a)[class~="font-medium"][class~="bg-primary"]:hover {
+  background-color: var(--g-accent-hover);
+  border-color: var(--g-accent-hover);
+}
+:is(button, a)[class~="font-medium"][class~="bg-primary"]:active {
+  background-color: var(--g-accent-press);
+  border-color: var(--g-accent-press);
+}
+:is(button, a)[class~="font-medium"][class~="bg-destructive"] {
+  background-color: var(--g-danger-fill);
+  border-color: var(--g-danger-fill);
+  font-weight: 600;
+}
+:is(button, a)[class~="font-medium"][class~="bg-destructive"]:hover {
+  background-color: var(--g-danger-hover);
+  border-color: var(--g-danger-hover);
+}
+[data-chat-composer-footer] button,
+[data-chat-composer-form] button[class~="rounded-full"]:is([class~="w-9"], [class~="bg-destructive/90"]) {
+  border-radius: 6px !important;
+}
+
+/* ---------- Switches: pills with a white knob ---------- */
+[data-slot="switch"] {
+  border-radius: 999px;
+  outline: none;
+}
+[data-slot="switch"]:not([data-checked]) {
+  background-color: var(--g-switch-off);
+}
+[data-slot="switch"]:not([data-checked]):hover {
+  background-color: color-mix(in srgb, var(--g-switch-off) 85%, var(--foreground));
+}
+[data-slot="switch"][data-checked]:hover {
+  background-color: var(--g-accent-hover);
+}
+[data-slot="switch-thumb"] {
+  border-radius: 999px !important;
+  background-color: var(--g-knob) !important;
+  box-shadow: 0 1px 2px rgb(0 0 6 / 25%);
+}
+
+/* ---------- Text fields: filled, with the inset accent ring ---------- */
+[data-slot="input-control"],
+[data-slot="textarea-control"],
+[data-slot="input-group"],
+[data-slot="number-field-group"] {
+  box-shadow: none;
+}
+[data-slot="composer-host"]:focus-within::after,
+[data-chat-composer-main-surface]:focus-within::after {
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+/* ---------- Menus ---------- */
+[data-slot="menu-item"],
+[data-slot="menu-checkbox-item"],
+[data-slot="menu-radio-item"],
+[data-slot="menu-sub-trigger"],
+[data-slot="select-item"],
+[data-slot="combobox-item"],
+[data-slot="command-item"] {
+  border-radius: 5px;
+}
+[data-slot="menu-item"][data-highlighted]:not([data-variant="destructive"]),
+[data-slot="menu-checkbox-item"][data-highlighted],
+[data-slot="menu-radio-item"][data-highlighted],
+[data-slot="menu-sub-trigger"]:is([data-highlighted], [data-popup-open]),
+[data-slot="select-item"][data-highlighted],
+[data-slot="combobox-item"][data-highlighted] {
+  background-color: var(--g-select) !important;
+}
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"] {
+  --contrast-command-highlight: var(--g-select);
+  --contrast-command-selected: var(--g-hover);
+}
+
+/* ---------- Sidebar: neutral, rounded rows; the open thread also has an accent mark ---------- */
+[data-sidebar-row],
+[data-slot="sidebar-inner"] [data-sidebar="menu-button"],
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"] {
+  border-radius: 6px !important;
+}
+[data-sidebar-row][aria-current] {
+  background-image: linear-gradient(var(--g-accent-fill), var(--g-accent-fill));
+  background-position: 2px center;
+  background-size: 3px calc(100% - 10px);
+  background-repeat: no-repeat;
+  box-shadow: none !important;
+}
+[data-sidebar-row][aria-current]:hover {
+  background-color: var(--g-select-hover) !important;
+  box-shadow: none !important;
+}
+[data-sidebar-row][aria-current]:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring) !important;
+}
+[data-project-folder] > span[dir],
+[data-testid="sidebar-working-header"] > * > span:first-child,
+[data-testid="sidebar-snoozed-header"] > * > span:first-child,
+[data-testid="sidebar-settled-header"] > * > span:first-child {
+  font-weight: 700;
+}
+
+/* ---------- Header bar: flat, one surface with the chat ---------- */
+[data-chat-header] {
+  border-bottom-color: transparent;
+}
+[data-chat-header] nav li:first-child button:hover {
+  text-decoration: none;
+}
+
+/* ---------- Chat ---------- */
+[data-user-message-bubble] {
+  border-color: transparent;
+}
+.chat-markdown :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+}
+
+/* ---------- Settings: boxed lists on the window color ---------- */
+[data-app-modal] {
+  background: var(--g-window);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:not([data-active="true"]) {
+  color: var(--sidebar-foreground);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:hover > span {
+  text-decoration: none;
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"] > svg {
+  color: var(--sidebar-muted-foreground);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"][data-active="true"] > svg {
+  color: var(--cc-link);
+}
+/* A search result's second line: 75% is under 4.5:1 on the selected one. */
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"] [class~="text-2xs"] {
+  color: var(--sidebar-muted-foreground);
+}
+[data-workspace-area="settings-nav"] h3,
+[data-settings-page-scroll] section h2,
+[data-settings-page-scroll] h3[class~="text-base"][class~="font-semibold"] {
+  font-weight: 700;
+}
+[data-settings-page-scroll] [data-slot="settings-group"][class~="border"] {
+  background: var(--g-card);
+  border-color: var(--g-shade);
+}
+/* A group inside a card (Providers) is not a second card. */
+[data-settings-page-scroll] [data-slot="settings-group"] [data-slot="settings-group"][class~="border"] {
+  background: transparent;
+  border-color: transparent;
+  border-inline-width: 0; /* so its texts start and end with the headings, not 1px inside them */
+}
+[data-slot="settings-row"] {
+  border-radius: 0 !important;
+}
+[data-slot="settings-row"]:hover {
+  background-color: rgb(from var(--foreground) r g b / 4%);
+}
+
+/* ---------- Scrollbars: a thin pill that fills out under the pointer ---------- */
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px !important;
+  background-clip: padding-box !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 1px;
+}
+
+@media (forced-colors: active) {
+  [data-slot="switch"],
+  [data-slot="button"][class~="border-input"],
+  [data-slot="select-trigger"][class~="border-input"] {
+    border: 1px solid ButtonText;
+  }
+  [data-slot="switch-thumb"] {
+    background-color: CanvasText !important;
+  }
+}

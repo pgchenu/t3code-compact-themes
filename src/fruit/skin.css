@@ -1,0 +1,497 @@
+/* ==================== Skin: macOS ====================
+   Look only: colors, fonts, corners, borders, shadows, materials. Sizes and spacing are the base's.
+   After Apple's Human Interface Guidelines (Materials, Color, Typography, Sidebars), in the compact
+   manner of Finder and the older System Preferences. No Apple fonts, icons or images are included.
+   Push button borders, gradient and shadow are adapted from Photon 0.1.2
+   (https://github.com/connors/photon), used under this licence:
+     The MIT License (MIT). Copyright (c) 2015 connors and other contributors.
+     Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+     and associated documentation files (the "Software"), to deal in the Software without
+     restriction, including without limitation the rights to use, copy, modify, merge, publish,
+     distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+     Software is furnished to do so, subject to the following conditions:
+     The above copyright notice and this permission notice shall be included in all copies or
+     substantial portions of the Software.
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+     BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* The Apple names only resolve on Apple systems. Inter ships with the app. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", "CC Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", SFMono-Regular, Menlo, "CC Mono", Consolas, "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --radius: 5px;
+  --control-radius: 5px;
+  --cc-hover: #dcdce1;
+  --cc-hover-line: transparent;
+  --cc-select: #d0d0d6; /* pressed rows and toggles; the selection itself is --mac-select */
+  --cc-select-line: #b4b2b6;
+  --cc-line: #d3d3d7;
+  --cc-control: #fcfcfc;
+  --cc-control-line: #c2c0c2;
+  --cc-category: #56565b;
+  --cc-heading: #1d1d1f;
+  --cc-link: #0059cc;
+  --cc-quiet: #77777d;
+  --cc-icon-2: #8a3fb5;
+  --cc-icon-3: #b35000;
+  --app-scrollbar-thumb: #8c8c90;
+  --app-scrollbar-thumb-hover: #6c6c70;
+  --mac-select: #0063e1;
+  --mac-select-press: #0055c4;
+  --mac-warn: #ffe38f; /* status colors on the blue selection */
+  --mac-fail: #ffdbd6;
+  --mac-control: linear-gradient(#fefefe, #f3f3f4);
+  --mac-control-hover: linear-gradient(#f8f8f9, #eaeaec);
+  --mac-control-press: #dcdce0;
+  --mac-control-edge: #a7a5a8;
+  --mac-primary: linear-gradient(#146ee8, #005ad2);
+  --mac-primary-hover: linear-gradient(#0f63d6, #0050bd);
+  --mac-primary-press: #0049ae;
+  --mac-shadow: 0 1px 1px rgb(0 0 0 / 7%);
+  --mac-knob: 0 0 0 0.5px rgb(0 0 0 / 8%), 0 1px 2px rgb(0 0 0 / 28%);
+  --mac-halo: rgb(0 99 225 / 32%);
+  --mac-header: linear-gradient(#f7f7f8, #ececee);
+  /* Nothing lies behind the sidebar in the page, so its material is a still tint. */
+  --mac-sidebar: linear-gradient(170deg, rgb(206 220 248 / 26%), rgb(236 236 240 / 0%) 45%, rgb(226 218 238 / 24%));
+  --mac-box: #f7f7f8;
+  --mac-box-line: #e3e3e6;
+  --mac-menu-shadow: 0 0 0 0.5px rgb(0 0 0 / 16%), 0 6px 18px rgb(0 0 0 / 20%);
+  --mac-window-shadow: 0 0 0 0.5px rgb(0 0 0 / 22%), 0 16px 44px rgb(0 0 0 / 32%);
+  --mac-dim: rgb(0 0 0 / 22%);
+  --mac-blur: blur(26px) saturate(1.8);
+  --mac-nav-blur: blur(30px) saturate(1.8) brightness(1.2); /* makes up for the dimming below it */
+}
+:root.dark {
+  --cc-hover: #3b3b3f;
+  --cc-hover-line: transparent;
+  --cc-select: #4a4a4f;
+  --cc-select-line: #77777c;
+  --cc-line: #45454a;
+  --cc-control: #58585c;
+  --cc-control-line: #6a6a6f;
+  --cc-category: #b9b9bf;
+  --cc-heading: #f2f2f4;
+  --cc-link: #6cb0ff;
+  --cc-quiet: #95959b;
+  --cc-icon-2: #d49bf0;
+  --cc-icon-3: #ffb066;
+  --app-scrollbar-thumb: #828288;
+  --app-scrollbar-thumb-hover: #a2a2a8;
+  --mac-select: #0058d0;
+  --mac-select-press: #004bb3;
+  --mac-control: linear-gradient(#5a5a5e, #505054);
+  --mac-control-hover: linear-gradient(#656569, #5b5b5f);
+  --mac-control-press: #707075;
+  --mac-control-edge: #6a6a6f;
+  --mac-primary: linear-gradient(#1a6fe6, #0a5cd0);
+  --mac-primary-hover: linear-gradient(#1766d6, #0852bd);
+  --mac-primary-press: #0a49a3;
+  --mac-shadow: inset 0 0.5px rgb(255 255 255 / 14%), 0 1px 1px rgb(0 0 0 / 30%);
+  --mac-knob: 0 1px 2px rgb(0 0 0 / 45%);
+  --mac-halo: rgb(90 165 255 / 40%);
+  --mac-header: linear-gradient(#3a3a3d, #343437);
+  --mac-sidebar: linear-gradient(170deg, rgb(70 92 140 / 20%), rgb(44 44 48 / 0%) 45%, rgb(96 72 110 / 14%));
+  --mac-box: #262628;
+  --mac-box-line: #38383b;
+  --mac-menu-shadow: 0 0 0 0.5px rgb(0 0 0 / 70%), inset 0 0 0 0.5px rgb(255 255 255 / 12%), 0 6px 20px rgb(0 0 0 / 50%);
+  --mac-window-shadow: 0 0 0 0.5px rgb(0 0 0 / 80%), inset 0 0 0 0.5px rgb(255 255 255 / 12%), 0 18px 48px rgb(0 0 0 / 60%);
+  --mac-dim: rgb(0 0 0 / 36%);
+  /* Darkens bright content behind a menu, so its text keeps its contrast. */
+  --mac-blur: blur(26px) saturate(1.6) brightness(0.75);
+  --mac-nav-blur: blur(30px) saturate(1.6);
+}
+/* Inter is drawn larger than the Mac's system font. Setting it to that font's x-height gives the
+   same size on screen, and lines about as long as the base's. Code keeps its own size. */
+body {
+  font-size-adjust: 0.518;
+}
+:is(code, pre, kbd, .font-mono, .xterm, diffs-container, file-tree-container) {
+  font-size-adjust: none;
+}
+
+/* ---------- 2. Corners ---------- */
+[data-slot="popover-popup"],
+[data-slot="preview-card-popup"],
+[data-slot="toast-popup"],
+[data-position]:where([data-slot="toast-viewport"] > *),
+[data-slot="menu-popup"],
+[data-context-menu="true"],
+[data-slot="select-popup"],
+[data-slot="combobox-popup"],
+[data-thread-details-card],
+[data-slot="composer-shell"],
+[data-slot="composer-shell"]::before,
+[data-slot="composer-host"],
+[data-slot="composer-host"]::before,
+[data-slot="composer-host"]::after,
+[data-chat-composer-main-surface],
+[data-chat-composer-main-surface]::after,
+[data-chat-composer-surface],
+[data-user-message-bubble],
+[data-user-message-bubble] > button,
+[data-slot="settings-group"],
+.chat-markdown-codeblock,
+.chat-markdown pre {
+  border-radius: 6px !important;
+}
+[data-slot="dialog-popup"],
+[data-slot="alert-dialog-popup"],
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"] {
+  border-radius: 9px !important;
+}
+[data-slot="tooltip-popup"] {
+  border-radius: 4px !important;
+}
+/* Sent pictures and file cards, as round as the message above them. */
+[data-timeline-row-kind] :is([class~="rounded-2xl"], [class~="rounded-xl"]) {
+  border-radius: 6px;
+}
+[data-sidebar-row],
+[data-context-menu="true"] [role^="menuitem"],
+[data-chat-composer-footer] button,
+[data-chat-composer-form] button[class~="rounded-full"]:is([class~="w-9"], [class~="bg-destructive/90"]) {
+  border-radius: 5px !important;
+}
+/* Rows of a group box: straight separators, and the box's own corners at its ends. */
+[data-slot="settings-row"] {
+  border-radius: 0 !important;
+}
+[data-slot="settings-row"]:first-child {
+  border-start-start-radius: 5px !important;
+  border-start-end-radius: 5px !important;
+}
+[data-slot="settings-row"]:last-child {
+  border-end-start-radius: 5px !important;
+  border-end-end-radius: 5px !important;
+}
+[data-slot="menu-item"],
+[data-slot="menu-checkbox-item"],
+[data-slot="menu-radio-item"],
+[data-slot="menu-sub-trigger"],
+[data-slot="select-item"],
+[data-slot="combobox-item"],
+[data-slot="command-item"] {
+  border-radius: 4px;
+}
+
+/* ---------- 3. Materials: popups, dialogs, header, sidebar ---------- */
+/* The base turns the app's glass off everywhere. Only floating surfaces get it back; the composer
+   and everything with chat text stay solid. */
+[data-slot="popover-popup"],
+[data-slot="menu-popup"],
+[data-context-menu="true"],
+[data-slot="select-popup"],
+[data-slot="combobox-popup"],
+[data-slot="tooltip-popup"] {
+  --glass-opacity: 78%;
+  --glass-backdrop-filter: var(--mac-blur);
+  border-color: transparent !important;
+  box-shadow: var(--mac-menu-shadow) !important;
+}
+[data-slot="dialog-popup"],
+[data-slot="alert-dialog-popup"],
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"] {
+  --glass-opacity: 86%;
+  --glass-backdrop-filter: var(--mac-blur);
+  border-color: transparent !important;
+  box-shadow: var(--mac-window-shadow) !important;
+}
+/* These stay solid: they carry sentences, over chat text. */
+[data-slot="preview-card-popup"],
+[data-slot="toast-popup"],
+[data-position]:where([data-slot="toast-viewport"] > *),
+[data-scroll-to-end]:not(:focus-visible),
+[data-thread-details-panel="popover"] [data-thread-details-card] {
+  box-shadow: var(--mac-menu-shadow) !important;
+}
+[data-context-menu="true"] {
+  outline-color: transparent !important; /* the shadow draws the edge; forced colors still show it */
+}
+[data-slot="dialog-popup"] [data-chat-composer-form] {
+  --glass-opacity: 100%;
+  --glass-backdrop-filter: none;
+}
+/* A Mac dims the window behind a sheet and leaves it sharp. */
+.dialog-backdrop {
+  background: var(--mac-dim);
+}
+[data-chat-header] {
+  background-image: var(--mac-header);
+}
+[data-slot="sidebar-inner"] {
+  background-image: var(--mac-sidebar);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+/* The settings window floats over the app, so its section list can be real frosted glass. */
+[data-app-modal]:has([data-workspace-area="settings-nav"]) {
+  background: transparent;
+}
+[data-app-modal] :has(> [data-workspace-area="settings-nav"]) > :not([data-workspace-area="settings-nav"]) {
+  background-color: var(--background);
+}
+[data-app-modal] [data-workspace-area="settings-nav"] {
+  background: color-mix(in srgb, var(--sidebar) 84%, transparent);
+  -webkit-backdrop-filter: var(--mac-nav-blur);
+  backdrop-filter: var(--mac-nav-blur);
+}
+
+/* ---------- 4. Controls ---------- */
+@media not (forced-colors: active) {
+  :is(button, a)[class][class~="border-input"] {
+    background-image: var(--mac-control);
+    border-color: var(--cc-control-line);
+    border-bottom-color: var(--mac-control-edge);
+  }
+  :is(button, a)[class][class~="border-input"] svg.lucide-chevron-down {
+    color: var(--contrast-foreground); /* drawn at 70%, which leaves muted gray under 3:1 */
+  }
+  :is(button, a)[class][class~="border-input"]:not(:focus-visible) {
+    box-shadow: var(--mac-shadow) !important;
+  }
+  :is(button, a)[class][class~="border-input"]:hover {
+    background-image: var(--mac-control-hover);
+    border-color: var(--mac-control-edge);
+  }
+  :is(button, a)[class][class~="border-input"]:focus-visible {
+    border-color: var(--ring);
+  }
+  :is(button, a)[class][class~="border-input"]:is(:active, [data-pressed], [data-popup-open]) {
+    background-image: none;
+    background-color: var(--mac-control-press);
+    box-shadow: none !important;
+  }
+  [data-slot="button"][class][class~="bg-primary"] {
+    background-image: var(--mac-primary);
+    border-color: var(--mac-select-press);
+    font-weight: 500;
+  }
+  [data-slot="button"][class~="bg-primary"]:not(:focus-visible) {
+    box-shadow: var(--mac-shadow);
+  }
+  [data-slot="button"][class][class~="bg-primary"]:hover {
+    background-image: var(--mac-primary-hover);
+  }
+  [data-slot="button"][class][class~="bg-primary"]:active {
+    background-image: none;
+    background-color: var(--mac-primary-press);
+  }
+  [data-slot="button"]:disabled {
+    box-shadow: none !important;
+  }
+  /* Pill switch with a white knob. */
+  [data-slot="switch"] {
+    border-radius: 999px;
+    outline-color: transparent;
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 14%);
+  }
+  [data-slot="switch-thumb"] {
+    border-radius: 999px !important;
+    background-color: #fff !important;
+    box-shadow: var(--mac-knob);
+  }
+}
+/* A blue band around the control, as on a Mac, in place of the app's ring inside it. */
+[data-slot="button"]:focus-visible,
+[data-slot="toggle"]:focus-visible,
+[data-slot="select-trigger"]:focus-visible {
+  box-shadow: none !important;
+  outline: 3px solid color-mix(in srgb, var(--contrast-ring) 76%, transparent);
+  outline-offset: -1px;
+}
+/* Blue on blue needs a gap to show. */
+[data-slot="button"]:is([class~="bg-primary"], [type="submit"]):focus-visible,
+[data-chat-composer-footer] button[type="submit"]:focus-visible {
+  box-shadow: none !important;
+  outline: 2px solid var(--contrast-ring);
+  outline-offset: 1px;
+}
+[data-slot="switch"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-chat-composer-main-surface]:has([contenteditable="true"]:focus) {
+  outline: 3px solid var(--mac-halo);
+  outline-offset: -1px;
+}
+
+/* ---------- 5. Selection: solid blue with white text ---------- */
+/* Everything in a selected row reads its color from a token, so the tokens change, not the parts. */
+[data-sidebar-row][aria-current],
+[data-sidebar="menu-button"][data-active="true"],
+:is(
+    [data-slot="menu-item"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="menu-sub-trigger"],
+    [data-slot="select-item"],
+    [data-slot="combobox-item"]
+  )[data-highlighted],
+[data-slot="menu-sub-trigger"][data-popup-open],
+[data-context-menu="true"] [role^="menuitem"]:is(:hover, :focus, [aria-expanded="true"]),
+[data-slot="command-item"][data-active],
+[data-slot="command-item"][data-highlighted]:not([class*="data-highlighted:bg-transparent"]) {
+  --foreground: #fff;
+  --muted-foreground: #fff;
+  --sidebar-foreground: #fff;
+  --sidebar-muted-foreground: #fff;
+  --sidebar-icon-color: #fff;
+  --contrast-foreground: #fff;
+  --contrast-muted-foreground: #fff;
+  --contrast-secondary-label: #fff;
+  --contrast-icon-muted: #fff;
+  --contrast-placeholder: #fff;
+  --contrast-accent-foreground: #fff;
+  --contrast-popover-foreground: #fff;
+  --contrast-sidebar-foreground: #fff;
+  --contrast-sidebar-muted-foreground: #fff;
+  --cc-link: #fff;
+  --cc-quiet: #fff;
+  --cc-category: #fff;
+  --info-foreground: #fff;
+  --success-foreground: #fff;
+  --destructive-foreground: #fff;
+  --error-foreground: var(--mac-fail);
+  --warning-foreground: var(--mac-warn);
+  --guest-foreground: var(--mac-warn);
+  --warning: var(--mac-warn);
+  --ring: #fff;
+  --contrast-ring: #fff;
+  --contrast-accent: rgb(255 255 255 / 20%); /* hover of the small buttons inside */
+  color: #fff !important;
+}
+/* Internal: project letters, the palette's status words and one-color agent logos name their colors
+   directly. The words keep a dot of their own color in front. */
+:is([data-sidebar-row][aria-current], [data-highlighted], [data-slot="command-item"][data-active])
+  [data-slot="project-monogram"]
+  svg,
+[data-sidebar="menu-button"][data-active="true"] [class*="muted-foreground/"],
+[data-slot="command-item"]:is([data-active], [data-highlighted]) [role="img"][class*="text-"][class*="-600"] {
+  color: #fff;
+}
+:is([data-slot="combobox-item"][data-highlighted], [data-slot="command-item"][data-active]) svg[class~="fill-black"] {
+  fill: #fff;
+}
+@media not (forced-colors: active) {
+  [data-sidebar-row][aria-current],
+  [data-sidebar="menu-button"][data-active="true"] {
+    background-color: var(--mac-select) !important;
+    box-shadow: none !important;
+  }
+  [data-sidebar-row][data-sidebar-row][aria-current][aria-current]:is(:hover, :active) {
+    background-color: var(--mac-select-press) !important;
+    box-shadow: none !important;
+  }
+  :is(
+      [data-slot="menu-item"],
+      [data-slot="menu-checkbox-item"],
+      [data-slot="menu-radio-item"],
+      [data-slot="menu-sub-trigger"],
+      [data-slot="select-item"],
+      [data-slot="combobox-item"]
+    )[data-highlighted][data-highlighted],
+  [data-slot="menu-sub-trigger"][data-popup-open],
+  [data-context-menu="true"] [role^="menuitem"]:is(:hover, :focus, [aria-expanded="true"]),
+  [data-slot="command-item"][data-highlighted]:not([class*="data-highlighted:bg-transparent"]) {
+    background-color: var(--mac-select) !important;
+  }
+  /* The palette's own row color is an important utility, which only an image can cover. */
+  [data-slot="command-item"][data-active] {
+    background-image: linear-gradient(var(--mac-select), var(--mac-select)) !important;
+  }
+}
+[data-sidebar-row][aria-current]:focus-visible,
+[data-sidebar="menu-button"][data-active="true"]:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--mac-select), inset 0 0 0 3.5px #fff !important;
+}
+
+/* ---------- 6. Lists and settings ---------- */
+[data-sidebar-row]:not([aria-current]):hover {
+  box-shadow: none;
+}
+/* Inter is a little wider, and the footer has no room to spare: 1px less after each word. */
+[data-sidebar="footer"] button[data-size="icon"]::after {
+  margin-inline-end: -1px;
+}
+/* The finished check may be faint; its word, shown when pointing at it, may not. */
+[data-sidebar-row]:not([aria-current]) [class~="gap-1"][class~="text-success-foreground"]:hover {
+  color: var(--sidebar-muted-foreground);
+}
+/* The palette's "Completed" is 3.4:1 in light. */
+:root:not(.dark)
+  [data-slot="command-item"]:not([data-active], [data-highlighted])
+  [role="img"][class*="text-emerald-600"] {
+  color: #00663f;
+}
+[data-project-folder] > span[dir],
+[data-testid="sidebar-working-header"] > * > span:first-child,
+[data-testid="sidebar-snoozed-header"] > * > span:first-child,
+[data-testid="sidebar-settled-header"] > * > span:first-child,
+[data-workspace-area="settings-nav"] h3 {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:not([data-active="true"]) {
+  color: var(--sidebar-foreground);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:hover > span {
+  text-decoration: none;
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"][data-active="true"][data-active] > svg {
+  color: #fff !important;
+}
+[data-settings-page-scroll] section h2,
+[data-settings-page-scroll] h3[class~="text-base"][class~="font-semibold"] {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--cc-heading);
+}
+/* The gray group box of System Preferences. */
+[data-settings-page-scroll] [data-slot="settings-group"][class~="border"] {
+  background: var(--mac-box);
+  border-color: var(--mac-box-line);
+}
+[data-slot="settings-row"]:hover {
+  background-color: color-mix(in srgb, var(--cc-hover) 36%, transparent);
+  box-shadow: none;
+}
+[data-user-message-bubble] {
+  border-color: transparent;
+}
+
+/* ---------- 7. Overlay-style scrollbars ---------- */
+/* The lane keeps the base's width; the thumb floats in it and grows under the pointer. */
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb:hover {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box !important;
+}
+*::-webkit-scrollbar-thumb:hover {
+  border-width: 1px;
+}
+[data-slot="scroll-area-thumb"] {
+  border-radius: 999px !important;
+}
+
+/* ---------- 8. Less transparency on request ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  [data-slot$="-popup"] {
+    --glass-opacity: 100%;
+    --glass-backdrop-filter: none;
+  }
+  [data-slot="sidebar-inner"] {
+    background-image: none;
+  }
+  [data-app-modal] [data-workspace-area="settings-nav"] {
+    background: var(--sidebar);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

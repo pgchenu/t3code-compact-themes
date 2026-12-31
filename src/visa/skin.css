@@ -1,0 +1,545 @@
+/* ========== Skin: Windows 7 (Aero) ==========
+   Colors and roles follow Microsoft's Windows User Experience Interaction Guidelines for
+   Windows 7 (learn.microsoft.com/windows/win32/uxguide). The button, list, tooltip and glass
+   gradients are adapted from 7.css, https://github.com/khang-nd/7.css, under this licence:
+
+   MIT License. Copyright (c) 2021 Khang Nguyen Duy
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+   and associated documentation files (the "Software"), to deal in the Software without
+   restriction, including without limitation the rights to use, copy, modify, merge, publish,
+   distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+   Software is furnished to do so, subject to the following conditions:
+   The above copyright notice and this permission notice shall be included in all copies or
+   substantial portions of the Software.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+   BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+   NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+   Windows 7 had no dark mode. The dark half is an interpretation: smoked glass, lit edges.
+   This file changes color, border, radius, shadow and blur only, never size or spacing. */
+
+/* ---------- Tokens ---------- */
+:root {
+  --surface-grain: none;
+  --control-radius: 3px;
+
+  /* Base roles */
+  --cc-hover: #ebf4fe;
+  --cc-hover-line: #b8d6fb;
+  --cc-select: #cfe4fc;
+  --cc-select-line: #7da2ce;
+  --cc-line: #b6c4d6;
+  --cc-control: #ededed;
+  --cc-control-line: #7f8790;
+  --cc-category: #126f12;
+  --cc-heading: #003399;
+  --cc-link: #0a5bab; /* the guide's #0066cc, darkened to pass on selected rows */
+  --cc-quiet: #747c86;
+  --app-scrollbar-thumb: #dcdfe3;
+  --app-scrollbar-thumb-hover: #bee6fd;
+
+  /* Glossy controls: a light upper half, a hard edge, a darker lower half */
+  --w7-btn: linear-gradient(#f4f4f4 45%, #ebebeb 45%, #d3d3d3);
+  --w7-btn-hot: linear-gradient(#eaf6fd 45%, #bee6fd 45%, #a7d9f5);
+  --w7-btn-down: linear-gradient(#e5f4fc, #c4e5f6 30% 50%, #98d1ef 50%, #7cc0e3);
+  --w7-btn-default: linear-gradient(#eef7fd 45%, #d2eafa 45%, #b9dcf3);
+  --w7-btn-text: #111111;
+  --w7-hot-line: #3c7fb1;
+  --w7-down-line: #2c628b;
+  --w7-shine: inset 0 0 0 1px rgb(255 255 255 / 80%);
+  --w7-glow: inset 0 0 0 1px rgb(255 255 255 / 60%), 0 0 5px rgb(60 170 230 / 65%);
+  --w7-pressed: inset 1px 1px 0 rgb(0 0 0 / 20%), inset -1px 1px 0 rgb(0 0 0 / 7%);
+  --w7-blue: linear-gradient(#4a8bc6 45%, #2a72b2 45%, #1f6aac);
+  --w7-blue-hot: linear-gradient(#458dcb 45%, #226cad 45%, #2f86c9);
+  --w7-blue-down: linear-gradient(#1c5488, #2368a6);
+  --w7-slot: linear-gradient(#d2d7dd, #f3f5f7 70%);
+  --w7-thumb: var(--w7-btn);
+  --w7-red: linear-gradient(#cf4b3c 45%, #bd2c1c 45%, #a82315);
+  --w7-tool-hot: linear-gradient(rgb(255 255 255 / 85%) 45%, rgb(225 238 252 / 80%) 45%, rgb(243 249 255 / 85%));
+
+  /* Explorer list rows */
+  --w7-row-hot: linear-gradient(#fafcff, #e9f3fe);
+  --w7-row-on: linear-gradient(#deecfd, #c5ddfb);
+  --w7-row-shine: inset 0 0 0 2px rgb(255 255 255 / 55%);
+
+  /* Glass: a tint, a bright top edge and slanted reflections */
+  --w7-glass-tint: #bcd2ea;
+  --w7-glass:
+    linear-gradient(rgb(255 255 255 / 75%) 1px, transparent 1px),
+    linear-gradient(
+      115deg,
+      transparent 6%, rgb(255 255 255 / 38%) 9% 13%, transparent 16% 22%,
+      rgb(255 255 255 / 22%) 24% 25%, transparent 27% 48%, rgb(255 255 255 / 34%) 52% 60%,
+      transparent 64% 71%, rgb(255 255 255 / 26%) 73% 74%, transparent 77%
+    ),
+    linear-gradient(#cfe0f2 45%, #bbd1ea 45%, #c6d9ee);
+  --w7-glass-line: #7f97b3;
+  --w7-halo: 0 0 6px #fff, 0 0 3px #fff, 0 0 10px #fff; /* what Aero draws behind text on glass */
+  --w7-field: rgb(255 255 255 / 62%);
+  --w7-field-edge: rgb(74 102 134 / 55%);
+
+  /* Popups: a blurred glass rim around a solid panel, like the Start menu */
+  --w7-rim: rgb(172 202 234 / 58%);
+  --w7-rim-blur: blur(9px) saturate(1.5);
+  --w7-panel: #ffffff;
+  --w7-edge: #5d7188;
+  --w7-drop: inset 0 0 0 1px rgb(255 255 255 / 75%), 3px 4px 10px rgb(0 0 0 / 38%);
+  --w7-veil: rgb(150 184 220 / 46%);
+  --w7-veil-blur: blur(5px) saturate(1.25);
+  --w7-frame: rgb(196 217 239 / 88%);
+  --w7-frame-edge: rgb(60 82 108 / 60%);
+  --w7-tip: linear-gradient(#ffffff, #e4e8f3);
+
+  /* Explorer command bar and details pane */
+  --w7-bar: linear-gradient(#fafcfe, #eef4fb 48%, #e3ecf7 48%, #dfe9f5);
+  --w7-pane: linear-gradient(#ffffff, #f0f5fb);
+  --w7-field-line: #8a939e;
+}
+:root.dark {
+  --cc-hover: #29394a;
+  --cc-hover-line: #456385;
+  --cc-select: #264766;
+  --cc-select-line: #5a93c4;
+  --cc-line: #414c5b;
+  --cc-control: #3a434f;
+  --cc-control-line: #7d8a9b;
+  --cc-category: #8dd08d;
+  --cc-heading: #a3cdf7;
+  --cc-link: #86c3f8;
+  --cc-quiet: #93a0b0;
+  --app-scrollbar-thumb: #67727f;
+  --app-scrollbar-thumb-hover: #6fb4e8;
+
+  --w7-btn: linear-gradient(#4a5462 45%, #3b444f 45%, #323a45);
+  --w7-btn-hot: linear-gradient(#466a8b 45%, #2c5375 45%, #285d88);
+  --w7-btn-down: linear-gradient(#1c3247, #213f5a 50%, #1a3650 50%, #235074);
+  --w7-btn-default: linear-gradient(#3f6e97 45%, #28557c 45%, #22608f);
+  --w7-btn-text: #ffffff;
+  --w7-hot-line: #6fb4e8;
+  --w7-down-line: #6fb4e8;
+  --w7-shine: inset 0 0 0 1px rgb(255 255 255 / 9%);
+  --w7-glow: inset 0 0 0 1px rgb(255 255 255 / 14%), 0 0 6px rgb(80 175 240 / 55%);
+  --w7-pressed: inset 1px 1px 0 rgb(0 0 0 / 45%), inset -1px 1px 0 rgb(0 0 0 / 25%);
+  --w7-blue: linear-gradient(#3f86c0 45%, #2069a8 45%, #1b5c95);
+  --w7-blue-hot: linear-gradient(#4a90c9 45%, #2675ba 45%, #2a7fc6);
+  --w7-slot: linear-gradient(#12161b, #2a323c 70%);
+  --w7-thumb: linear-gradient(#cdd5de 45%, #b3bdc9 45%, #98a4b2);
+  --w7-red: linear-gradient(#c94739 45%, #ab2a1c 45%, #962216);
+  --w7-tool-hot: linear-gradient(rgb(255 255 255 / 20%) 45%, rgb(255 255 255 / 9%) 45%, rgb(255 255 255 / 14%));
+
+  --w7-row-hot: linear-gradient(#2c3d4f, #263647);
+  --w7-row-on: linear-gradient(#28496a, #203c57);
+  --w7-row-shine: inset 0 0 0 2px rgb(255 255 255 / 5%);
+
+  --w7-glass-tint: #2b3643;
+  --w7-glass:
+    linear-gradient(rgb(255 255 255 / 22%) 1px, transparent 1px),
+    linear-gradient(
+      115deg,
+      transparent 6%, rgb(255 255 255 / 7%) 9% 13%, transparent 16% 22%,
+      rgb(255 255 255 / 5%) 24% 25%, transparent 27% 48%, rgb(255 255 255 / 7%) 52% 60%,
+      transparent 64% 71%, rgb(255 255 255 / 5%) 73% 74%, transparent 77%
+    ),
+    linear-gradient(#3a4756 45%, #29333f 45%, #303c4a);
+  --w7-glass-line: #0c0f13;
+  --w7-halo: 0 0 5px rgb(0 0 0 / 85%), 0 0 2px rgb(0 0 0 / 70%);
+  --w7-field: rgb(10 14 19 / 42%);
+  --w7-field-edge: rgb(0 0 0 / 55%);
+
+  --w7-rim: rgb(66 86 108 / 60%);
+  --w7-panel: #252c36;
+  --w7-edge: #0b0e12;
+  --w7-drop: inset 0 0 0 1px rgb(255 255 255 / 20%), 3px 4px 12px rgb(0 0 0 / 65%);
+  --w7-veil: rgb(18 26 36 / 58%);
+  --w7-frame: rgb(66 82 101 / 88%);
+  --w7-frame-edge: rgb(0 0 0 / 80%);
+  --w7-tip: linear-gradient(#3b4552, #2a323d);
+
+  --w7-bar: linear-gradient(#323c49, #2b3440 48%, #262e39 48%, #242c36);
+  --w7-pane: linear-gradient(#262e38, #20262e);
+  --w7-field-line: #748091;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --w7-rim: #bcd2ea;
+    --w7-rim-blur: none;
+    --w7-veil: #c3d6ea;
+    --w7-veil-blur: none;
+    --w7-field: #f4f8fc;
+  }
+  :root.dark {
+    --w7-rim: #3a4756;
+    --w7-veil: #11161c;
+    --w7-field: #1d242c;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --w7-rim: #bcd2ea;
+    --w7-veil: rgb(188 210 234 / 80%);
+  }
+  :root.dark {
+    --w7-rim: #3a4756;
+    --w7-veil: rgb(17 22 28 / 85%);
+  }
+}
+/* High contrast: gradients would survive the forced palette, so they go. */
+@media (forced-colors: active) {
+  :root,
+  :root.dark {
+    --w7-btn: none;
+    --w7-btn-hot: none;
+    --w7-btn-down: none;
+    --w7-btn-default: none;
+    --w7-blue: none;
+    --w7-blue-hot: none;
+    --w7-blue-down: none;
+    --w7-red: none;
+    --w7-slot: none;
+    --w7-tool-hot: none;
+    --w7-row-hot: none;
+    --w7-row-on: none;
+    --w7-glass: none;
+    --w7-bar: none;
+    --w7-pane: none;
+    --w7-tip: none;
+    --w7-halo: none;
+    --w7-rim-blur: none;
+    --w7-veil-blur: none;
+    --w7-rim: Canvas;
+    --w7-panel: Canvas;
+  }
+}
+
+/* ---------- Glass: top bar, over the sidebar and the chat ---------- */
+[data-chat-header] {
+  background: var(--w7-glass) var(--w7-glass-tint);
+  border-bottom-color: var(--w7-glass-line);
+}
+[data-slot="sidebar-inner"] {
+  background-image: linear-gradient(var(--w7-glass-line), var(--w7-glass-line)), var(--w7-glass);
+  background-repeat: no-repeat;
+  background-size:
+    100% 1px,
+    100% var(--workspace-topbar-height);
+  background-position:
+    0 calc(var(--workspace-topbar-height) - 1px),
+    0 0;
+}
+[data-chat-header] nav,
+[data-chat-header] nav button,
+[data-slot="sidebar-inner"] > :first-child {
+  text-shadow: var(--w7-halo);
+}
+[data-slot="sidebar-inner"] > :not(:first-child) {
+  text-shadow: none;
+}
+/* The breadcrumb sits in a pale field, like the Explorer address bar. The app gives it no inner
+   space, so the field reaches 6px past the text on both sides; the text itself stays in place.
+   The half pixels bring its edges onto whole pixels, level with the text. */
+[data-chat-header] nav {
+  padding: 0.5px 6px;
+  margin-inline: -6px 3px;
+  background: var(--w7-field);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--w7-field-edge);
+}
+/* Room for the hover box around the project and the title, again without moving the text. */
+[data-chat-header] nav button {
+  padding-inline: 4px;
+  margin-inline: -4px;
+  max-width: calc(100% + 8px);
+}
+[data-chat-header] :is([data-slot="toggle"], [data-slot="button"]):hover {
+  background: var(--w7-tool-hot);
+  border-color: var(--w7-hot-line);
+}
+[data-chat-header] [data-slot="toggle"][data-pressed] {
+  background: var(--w7-row-on) !important;
+  border-color: var(--cc-select-line);
+}
+[data-chat-header] [data-slot="toggle"][data-pressed]:hover {
+  border-color: var(--w7-hot-line);
+}
+[data-chat-header] [data-slot="toggle"][data-pressed]:not(:focus-visible) {
+  box-shadow: var(--w7-row-shine);
+}
+[data-chat-header] nav button:hover {
+  background-image: var(--w7-row-hot);
+  border-radius: 2px;
+}
+
+/* The base widens the title's hover box with side shadows; here the padding above does that. */
+[data-chat-header] nav button[aria-haspopup="menu"]:is(:hover, [data-popup-open]):not(:focus-visible) {
+  background-color: transparent;
+  background-image: var(--w7-row-hot);
+  box-shadow: inset 0 0 0 1px var(--cc-hover-line);
+}
+
+/* ---------- Buttons ---------- */
+[data-slot="button"][class~="border-input"],
+[data-slot$="-trigger"][class~="border-input"] {
+  background-image: var(--w7-btn);
+  border-radius: 3px;
+}
+[data-slot="button"]:is([class~="border-input"], [class~="bg-primary"], [class~="bg-destructive"]):not(:focus-visible),
+[data-slot$="-trigger"][class~="border-input"]:not(:focus-visible) {
+  box-shadow: var(--w7-shine) !important;
+}
+[data-slot="button"][class~="border-input"]:hover,
+[data-slot="button"][class~="border-input"][data-popup-open],
+[data-slot$="-trigger"][class~="border-input"]:is(:hover, [data-popup-open]) {
+  background-image: var(--w7-btn-hot);
+  border-color: var(--w7-hot-line);
+}
+/* The app fades the arrow, which falls under 3:1 on the darker lower half. */
+[data-slot$="-trigger"][class~="border-input"] svg {
+  opacity: 1;
+  color: var(--foreground);
+}
+/* Internal: as much room after the arrow as before the text; the app leaves 2px less. */
+[data-slot$="-trigger"][class~="border-input"] svg[class~="-me-1"] {
+  margin-inline-end: -1.5px;
+}
+/* The default button: blue-tinted at rest, dark text, as Aero draws it. */
+[data-slot="button"][class~="bg-primary"] {
+  background-image: var(--w7-btn-default);
+  border-color: var(--w7-hot-line);
+  border-radius: 3px;
+  color: var(--w7-btn-text);
+}
+[data-slot="button"][class~="bg-primary"]:hover {
+  background-image: var(--w7-btn-hot);
+}
+[data-slot="button"][class~="bg-destructive"] {
+  background-image: var(--w7-red);
+  border-radius: 3px;
+}
+[data-slot="button"]:is([class~="border-input"], [class~="bg-primary"], [class~="bg-destructive"]):hover:not(:focus-visible),
+[data-slot$="-trigger"][class~="border-input"]:hover:not(:focus-visible) {
+  box-shadow: var(--w7-glow) !important;
+}
+[data-slot="button"]:is([class~="border-input"], [class~="bg-primary"]):active,
+[data-slot$="-trigger"][class~="border-input"]:active {
+  background-image: var(--w7-btn-down);
+  border-color: var(--w7-down-line);
+}
+[data-slot="button"]:is([class~="border-input"], [class~="bg-primary"], [class~="bg-destructive"]):active:not(:focus-visible),
+[data-slot$="-trigger"][class~="border-input"]:active:not(:focus-visible) {
+  box-shadow: var(--w7-pressed) !important;
+}
+/* The stock ring on selects is a 24% tint, which the hover gradient swallows. */
+[data-slot$="-trigger"][class~="border-input"]:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 2px var(--ring) !important;
+}
+/* Flat buttons light up like the Explorer command bar. */
+[data-slot="button"][class~="border-transparent"]:is(:hover, [data-popup-open]):not([class*="text-white"], [class*="underline"]) {
+  background-image: var(--w7-row-hot);
+  border-color: var(--cc-hover-line);
+  border-radius: 3px;
+}
+[data-slot="toggle"][data-pressed] {
+  background-image: var(--w7-row-on);
+  border-color: var(--cc-select-line);
+}
+
+/* Switches: a glossy slot with a button in it */
+@media not (forced-colors: active) {
+  [data-slot="switch"] {
+    border-radius: 3px;
+    background: var(--w7-slot);
+  }
+  [data-slot="switch"][data-checked] {
+    background: var(--w7-blue) var(--primary);
+  }
+  [data-slot="switch"]:hover:not([data-disabled], :focus-visible) {
+    outline-color: var(--w7-hot-line);
+  }
+  [data-slot="switch-thumb"] {
+    background: var(--w7-thumb) !important;
+    border-radius: 2px !important;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 40%),
+      inset 0 0 0 1px rgb(255 255 255 / 50%);
+  }
+}
+
+/* ---------- Rows ---------- */
+[data-sidebar-row],
+[data-sidebar="menu-button"],
+[data-slot="settings-row"],
+[data-slot="menu-item"],
+[data-slot="select-item"],
+[data-slot="combobox-item"],
+[data-slot="command-item"] {
+  border-radius: 3px !important;
+}
+[data-sidebar-row]:hover,
+[data-sidebar="menu-button"]:hover {
+  background-image: var(--w7-row-hot);
+}
+[data-sidebar="menu-button"]:hover:not(:focus-visible, [data-active="true"]) {
+  box-shadow:
+    inset 0 0 0 1px var(--cc-hover-line),
+    var(--w7-row-shine);
+}
+[data-sidebar-row][aria-current],
+[data-sidebar-row]:active:not(:has(button:active)),
+[data-sidebar="menu-button"][data-active="true"] {
+  background-image: var(--w7-row-on);
+}
+[data-sidebar-row]:hover:not([aria-current], :focus-visible) {
+  box-shadow:
+    inset 0 0 0 1px var(--cc-hover-line),
+    var(--w7-row-shine);
+}
+[data-sidebar-row][aria-current]:not(:hover, :focus-visible),
+[data-sidebar="menu-button"][data-active="true"]:not(:focus-visible) {
+  box-shadow:
+    inset 0 0 0 1px var(--cc-select-line),
+    var(--w7-row-shine) !important;
+}
+[data-slot="settings-row"]:hover {
+  background: var(--w7-row-hot);
+}
+
+/* ---------- Popups ---------- */
+/* The panel stops 3px short of the edge, inside the padding that is there already; the rest is
+   glass over whatever lies behind. */
+[data-slot="menu-popup"],
+[data-slot="popover-popup"]:not([class~="bg-transparent"], :has([data-thread-details-panel="popover"])),
+[data-slot="combobox-popup"],
+[data-context-menu] {
+  outline: none !important;
+  background: linear-gradient(var(--w7-panel), var(--w7-panel)) center / calc(100% - 6px)
+    calc(100% - 6px) no-repeat var(--w7-rim) !important;
+  -webkit-backdrop-filter: var(--w7-rim-blur) !important;
+  backdrop-filter: var(--w7-rim-blur) !important;
+  border-color: var(--w7-edge) !important;
+  border-radius: 5px !important;
+  box-shadow: var(--w7-drop) !important;
+}
+:is([data-slot="select-item"], [data-slot="combobox-item"], [data-slot="command-item"])[data-highlighted],
+[data-slot="menu-item"][data-highlighted]:not([data-variant="destructive"]) {
+  background-image: var(--w7-row-on);
+  box-shadow: inset 0 0 0 1px var(--cc-select-line);
+}
+[data-highlighted] [data-slot="kbd"] {
+  color: var(--foreground);
+}
+/* Internal: the title and right-click menus in a browser are built by hand and mark the current
+   row with an inline color only. The Windows app shows the system's own menu instead. */
+[data-context-menu] [role^="menuitem"] {
+  border-radius: 3px !important;
+}
+[data-context-menu] [role^="menuitem"][style*="var(--accent)"] {
+  background: var(--w7-row-on) var(--cc-select) !important;
+  box-shadow: inset 0 0 0 1px var(--cc-select-line);
+}
+/* A drop-down list is a plain white box with a thin border. */
+[data-slot="select-popup"] {
+  background: var(--w7-panel) !important;
+  border-color: var(--w7-field-line) !important;
+  border-radius: 0 !important;
+}
+[data-slot="select-list"] {
+  padding: 4px; /* 3.5px in the app, which draws the selection box a pixel off centre */
+}
+[data-slot="tooltip-popup"] {
+  background: var(--w7-tip) !important;
+  border-color: var(--w7-field-line) !important;
+  border-radius: 3px !important;
+}
+
+/* Windows on top of the page. The veil behind them is blurred, so a tinted outline over it reads
+   as the glass window frame without a second blur. Outlines take no room in the layout. */
+[data-slot="dialog-popup"]:not([class~="bg-transparent"]),
+[data-slot="alert-dialog-popup"],
+[data-slot="command-dialog-popup"] {
+  background: var(--w7-panel) !important;
+  border-color: var(--w7-edge) !important;
+  border-radius: 2px !important;
+  outline: 6px solid var(--w7-frame);
+  box-shadow:
+    0 0 0 7px var(--w7-frame-edge),
+    0 6px 18px 4px rgb(0 0 0 / 32%) !important;
+}
+[data-slot="dialog-backdrop"],
+[data-slot="alert-dialog-backdrop"],
+[data-slot="command-dialog-backdrop"] {
+  background: var(--w7-veil);
+  -webkit-backdrop-filter: var(--w7-veil-blur);
+  backdrop-filter: var(--w7-veil-blur);
+}
+
+/* The main instruction: dark blue, regular weight. */
+:is([data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+  color: var(--cc-heading);
+  font-weight: 400;
+}
+
+/* ---------- Panes and fields ---------- */
+[data-thread-details-card] {
+  background: var(--w7-pane) !important;
+}
+[data-workspace-area="settings"] > header {
+  background: var(--w7-bar);
+}
+[data-user-message-bubble] {
+  border-color: var(--cc-hover-line);
+}
+.chat-markdown a:not(.chat-markdown-file-link) {
+  color: var(--cc-link);
+}
+[data-slot="composer-host"],
+[data-slot="composer-host"]::after,
+[data-chat-composer-main-surface],
+[data-chat-composer-main-surface]::after {
+  border-radius: 3px !important;
+}
+/* Internal: Send and all that takes its place, glossy: blue, or red for Stop. Disabled stays grey. */
+[data-chat-composer-form] button[class~="rounded-full"]:is([class~="bg-message-action"], [class~="bg-destructive/90"]) {
+  border-radius: 3px !important;
+}
+[data-chat-composer-form] button[class~="rounded-full"][class~="bg-message-action"]:enabled {
+  background-image: var(--w7-blue);
+}
+[data-chat-composer-form] button[class~="rounded-full"][class~="bg-message-action"]:enabled:hover:not(:focus-visible) {
+  background-image: var(--w7-blue-hot);
+  box-shadow: var(--w7-glow);
+}
+[data-chat-composer-form] button[class~="rounded-full"][class~="bg-message-action"]:enabled:active:active {
+  background-image: var(--w7-blue-down);
+}
+[data-chat-composer-form] button[class~="rounded-full"][class~="bg-destructive/90"] {
+  background-image: var(--w7-red);
+}
+[data-chat-composer-form] button[class~="rounded-full"][class~="bg-destructive/90"]:enabled:hover:not(:focus-visible) {
+  box-shadow: var(--w7-glow);
+  filter: brightness(1.08);
+}
+[data-chat-composer-form] button[class~="rounded-full"][class~="bg-destructive/90"]:enabled:active:active {
+  filter: brightness(0.85);
+}
+
+/* ---------- Scrollbars ---------- */
+*:not(iframe)::-webkit-scrollbar-thumb {
+  background: linear-gradient(to right, #f4f4f4 45%, #e4e6e8 45%, #cfd3d7);
+  border: 1px solid #868c93;
+  border-radius: 3px;
+}
+*:not(iframe)::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to right, #eaf6fd 45%, #bee6fd 45%, #a7d9f5);
+  border-color: #3c7fb1;
+}
+.dark *:not(iframe)::-webkit-scrollbar-thumb {
+  background: linear-gradient(to right, #56616f 45%, #475260 45%, #3c4653);
+  border-color: #7d8998;
+}
+.dark *:not(iframe)::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to right, #46759c 45%, #2f6088 45%, #2c6a9b);
+  border-color: #6fb4e8;
+}

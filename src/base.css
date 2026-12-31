@@ -1,0 +1,1516 @@
+/* t3code-compact-themes, base: a dense, utility-first look for T3 Code (made for v0.1.18).
+   Unofficial. MIT License, Copyright (c) 2026 pgchenu.
+   Works at the default Interface font size (16) and needs no other setting.
+   Rules marked "internal" rely on markup outside the documented theme selectors. If a release
+   changes that markup they stop applying and the stock layout returns. */
+
+/* ---------- 0. Fonts ---------- */
+/* Segoe UI and Consolas from the computer itself, under other names, with their line boxes set so
+   that capitals sit exactly in the middle. By default Segoe UI sits about 1px low and Consolas
+   does not, so icons, labels and code on one line look crooked. Nothing is downloaded, letter
+   shapes and widths are untouched, and computers without these fonts use the next in the list. */
+@font-face {
+  font-family: "CC Sans";
+  src: local("Segoe UI"), local("SegoeUI");
+  font-weight: 400;
+  ascent-override: 101.5%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "CC Sans";
+  src: local("Segoe UI Italic"), local("SegoeUI-Italic");
+  font-weight: 400;
+  font-style: italic;
+  ascent-override: 101.5%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "CC Sans";
+  src: local("Segoe UI Semibold"), local("SegoeUI-Semibold");
+  font-weight: 600;
+  ascent-override: 101.5%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "CC Sans";
+  src: local("Segoe UI Bold"), local("SegoeUI-Bold");
+  font-weight: 700;
+  ascent-override: 101.5%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "CC Sans";
+  src: local("Segoe UI Bold Italic"), local("SegoeUI-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+  ascent-override: 101.5%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "CC Mono";
+  src: local("Consolas");
+  font-weight: 400;
+  ascent-override: 82%;
+  descent-override: 18%;
+  line-gap-override: 17%;
+}
+@font-face {
+  font-family: "CC Mono";
+  src: local("Consolas Italic"), local("Consolas-Italic");
+  font-weight: 400;
+  font-style: italic;
+  ascent-override: 82%;
+  descent-override: 18%;
+  line-gap-override: 17%;
+}
+@font-face {
+  font-family: "CC Mono";
+  src: local("Consolas Bold"), local("Consolas-Bold");
+  font-weight: 700;
+  ascent-override: 82%;
+  descent-override: 18%;
+  line-gap-override: 17%;
+}
+@font-face {
+  font-family: "CC Mono";
+  src: local("Consolas Bold Italic"), local("Consolas-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+  ascent-override: 82%;
+  descent-override: 18%;
+  line-gap-override: 17%;
+}
+
+/* ---------- 1. Scale ---------- */
+:root {
+  --spacing: 0.21875rem; /* 3.5px, stock 4px: nearly all padding, gaps and heights */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.3334;
+  --leading-relaxed: 1.6154; /* 21px for 13px text */
+  --text-sm: 0.8125rem; /* 13px, stock 14px */
+  --text-sm--line-height: 1.3847;
+  --text-base: 0.875rem; /* 14px, stock 16px */
+  --text-base--line-height: 1.4286;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.375;
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.3334;
+  --font-sans: "CC Sans", "Segoe UI", "Selawik", "Open Sans", "Noto Sans", Tahoma, system-ui, sans-serif;
+  --font-mono: "CC Mono", Consolas, "Cascadia Mono", "DejaVu Sans Mono", "Liberation Mono", ui-monospace, monospace;
+  --radius: -2px; /* the app adds 4/8px for its larger steps: xl becomes 2px, 2xl 6px, others 0 */
+  --control-radius: 2px;
+  --sidebar-content-inset: 0.25rem;
+  --sidebar-row-content-inset: 0.5rem;
+  --sidebar-control-gap: 0.5rem;
+  --command-shell-inset: 0.25rem;
+  --command-content-inset: 0.625rem;
+  --floating-content-inset: 0.5rem;
+  --workspace-gutter: 0.75rem;
+  --chat-content-max-width: 54rem;
+  --thread-details-panel-width: 15.5rem;
+  --app-scrollbar-width: 10px;
+  /* Settings > Appearance writes these two inline, so they need !important. Anything under 100%
+     without blur lets the chat show through the composer and the menus. */
+  --glass-opacity: 100% !important;
+  --glass-backdrop-filter: none !important;
+  --cc-hover: #e5f1fb;
+  --cc-select: #d6eafc;
+  --cc-select-line: #7ab8ea;
+  --cc-line: #c9ced6;
+  --cc-control: #f6f7f9;
+  --cc-control-line: #9aa3af;
+  --cc-hover-line: #b8d6f0;
+  --cc-category: #1a701a; /* Control Panel green */
+  --cc-heading: #003399; /* and its dark blue page title */
+  --cc-link: #0b5cb0;
+  --cc-shade: rgb(0 0 0 / 20%);
+  --cc-quiet: #7d858f; /* finished: icon only, 3:1 */
+  --cc-icon-2: #7a3ea8;
+  --cc-icon-3: #a85400;
+  --info-foreground: var(--cc-link);
+  --app-scrollbar-thumb: #8f969f;
+  --app-scrollbar-thumb-hover: #6b727c;
+}
+:root.dark {
+  --cc-hover: #2b3947;
+  --cc-select: #1f4260;
+  --cc-select-line: #3f82b8;
+  --cc-line: #454b53;
+  --cc-control: #33383e;
+  --cc-control-line: #747d88;
+  --cc-hover-line: #3f5a73;
+  --cc-category: #86c986;
+  --cc-heading: #9cc9f5;
+  --cc-link: #7dbbf5;
+  --cc-shade: rgb(0 0 0 / 40%);
+  --cc-quiet: #8b949e;
+  --cc-icon-2: #c79be8;
+  --cc-icon-3: #e8a566;
+  --app-scrollbar-thumb: #7d8792;
+  --app-scrollbar-thumb-hover: #9ba5b0;
+}
+/* Top bar: 30px in browsers and in the Windows app. The macOS and Linux apps place their window
+   buttons for a taller bar, so it stays at 40px or more there. */
+:root {
+  --workspace-topbar-height: 30px;
+  --workspace-titlebar-control-size: 1.5rem !important;
+  --cc-overhang: 0px;
+}
+:root.electron:not(.electron-windows) {
+  --workspace-topbar-height: 40px;
+}
+:root.wco {
+  --workspace-topbar-height: max(40px, env(titlebar-area-height, 40px));
+}
+/* The Windows minimize, maximize and close buttons are always 40px high, so they reach 10px under
+   the bar. Whatever starts at the top right keeps those 10px free of anything to click. */
+:root.wco.electron-windows {
+  --workspace-topbar-height: 30px;
+  --cc-overhang: max(0px, env(titlebar-area-y, 0px) + env(titlebar-area-height, 40px) - 30px);
+}
+/* Internal: the right panel's tab strip, and the header of the Pull requests, Issues and start
+   pages, which sit beside or in place of the chat header. */
+.wco.electron-windows [data-preview-panel-mode="inline"] [data-right-panel-tabbar],
+.wco.electron-windows [class~="@container/diff-header"][class~="drag-region"],
+.wco.electron-windows header[class*="max-h-[var(--workspace-topbar-height)]"] {
+  --workspace-topbar-height: calc(30px + var(--cc-overhang));
+  padding-bottom: var(--cc-overhang);
+}
+.wco.electron-windows header[class*="max-h-[var(--workspace-topbar-height)]"] > * {
+  --workspace-topbar-height: 30px;
+}
+/* The details card and the find bar start 11px under the bar; this only counts below 100% zoom,
+   where the window buttons are taller than 40px in the page's own unit. */
+.wco.electron-windows :is([data-thread-details-panel="inline"], [data-thread-find-bar]) {
+  margin-top: max(0px, var(--cc-overhang) - 10px);
+}
+.wco.electron-windows .messages-timeline-scroll::-webkit-scrollbar-track {
+  margin-top: var(--cc-overhang);
+}
+/* The right panel as a sheet, in narrow windows, starts below the buttons. */
+.wco.electron-windows [class*="wco:mt-(--workspace-topbar-height)"] {
+  --workspace-topbar-height: calc(30px + var(--cc-overhang));
+}
+.wco.electron-windows [class*="wco:mt-(--workspace-topbar-height)"] [data-right-panel-tabbar] {
+  --workspace-topbar-height: 30px;
+}
+
+/* ---------- 2. Square corners, no glass, no shadows ---------- */
+[data-slot="dialog-popup"],
+[data-slot="alert-dialog-popup"],
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"],
+[data-slot="popover-popup"],
+[data-slot="preview-card-popup"],
+[data-slot="menu-popup"],
+[data-slot="tooltip-popup"],
+[data-slot="toast-popup"],
+[data-position]:where([data-slot="toast-viewport"] > *), /* the toasts in the window's corner */
+[data-slot="select-popup"],
+[data-slot="combobox-popup"],
+[data-thread-details-card],
+[data-user-message-bubble],
+[data-user-message-bubble] > button,
+[data-slot="composer-shell"],
+[data-slot="composer-shell"]::before,
+[data-slot="composer-host"],
+[data-slot="composer-host"]::before,
+[data-chat-composer-main-surface],
+[data-chat-composer-surface],
+[data-slot="settings-group"],
+[data-slot="settings-row"],
+[data-sidebar-row],
+.chat-markdown-codeblock,
+.chat-markdown pre {
+  border-radius: 2px !important;
+}
+[data-slot="popover-popup"],
+[data-slot="preview-card-popup"],
+[data-slot="menu-popup"],
+[data-slot="tooltip-popup"],
+[data-slot="toast-popup"],
+[data-position]:where([data-slot="toast-viewport"] > *),
+[data-slot="select-popup"],
+[data-slot="combobox-popup"],
+[data-scroll-to-end]:not(:focus-visible) {
+  border-color: var(--cc-control-line) !important;
+  box-shadow: 2px 2px 3px rgb(0 0 0 / 22%) !important;
+}
+/* The list that opens under "Waiting on 5 subagents..." scrolls on its own. While something is
+   scrolled out of view, a line and a light shadow mark the edge it goes under. Below the shadow the
+   text fades into the chat's own background, so no half letters are left to read. */
+[data-thread-now-line] + [role="region"] > div > div::before,
+[data-thread-now-line] + [role="region"] > div > div::after {
+  --cc-under: var(--background);
+  content: "";
+  display: block;
+  position: sticky;
+  z-index: 2;
+  height: 22px;
+  pointer-events: none;
+  opacity: 0;
+  animation: cc-edge linear both;
+  animation-timeline: scroll(nearest);
+}
+[data-thread-now-line] + [role="region"] > div > div::before {
+  top: 0;
+  margin-bottom: -22px;
+  border-top: 1px solid var(--cc-line);
+  background:
+    linear-gradient(var(--cc-shade), transparent) top / 100% 8px no-repeat,
+    linear-gradient(var(--cc-under) 45%, transparent);
+  animation-range: 0 10px;
+}
+[data-thread-now-line] + [role="region"] > div > div::after {
+  bottom: 0;
+  margin-top: -22px;
+  background:
+    linear-gradient(transparent, var(--cc-shade)) bottom / 100% 8px no-repeat,
+    linear-gradient(transparent, var(--cc-under) 55%);
+  animation-direction: reverse;
+  animation-range: calc(100% - 10px) 100%;
+}
+@keyframes cc-edge {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+[data-slot="composer-host"],
+[data-thread-details-card],
+[data-slot="settings-group"] {
+  box-shadow: none !important;
+}
+[data-slot="dialog-popup"],
+[data-slot="alert-dialog-popup"],
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"] {
+  border-color: var(--cc-control-line) !important;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 30%) !important;
+}
+
+/* In a narrow window the details card sits inside a larger, invisible popup: shade the card. */
+[data-slot="popover-popup"]:has([data-thread-details-panel="popover"]) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+[data-thread-details-panel="popover"] [data-thread-details-card] {
+  border-color: var(--cc-control-line) !important;
+  box-shadow: 2px 2px 3px rgb(0 0 0 / 22%) !important;
+}
+/* Internal: the browser version's own right-click menus (the Windows app uses native ones). */
+[data-context-menu="true"] {
+  border-radius: 2px !important;
+  outline: 1px solid var(--cc-control-line) !important;
+  outline-offset: -1px;
+  box-shadow: 2px 2px 3px rgb(0 0 0 / 22%) !important;
+}
+[data-context-menu="true"] [role="menuitem"] {
+  min-height: 24px !important;
+  font-size: 0.8125rem !important;
+  line-height: 18px !important;
+}
+
+/* ---------- 3. Controls ---------- */
+[data-slot="button"],
+[data-slot="toggle"],
+[data-slot="menu-trigger"],
+[data-slot="popover-trigger"],
+[data-slot="select-trigger"],
+[data-slot="sidebar-menu-button"] {
+  min-height: 20px;
+}
+/* Mentions inside a sentence (skills, files) open a card too, but are as high as their text. */
+[data-slot="popover-trigger"][class~="leading-[normal]"] {
+  min-height: 0;
+}
+/* Odd multiples of the 3.5px unit end on half pixels, so neighbours of 24 and 24.5px look uneven.
+   Whole pixels for the sizes the app uses: 7 units 24px, 5 units 18px, 9 units 32px, and fields
+   that end up 24 and 28px high with their border. The composer has its own unit. */
+@media (width >= 40rem) {
+  :is([class~="sm:h-7"], [class~="h-7"]:not([class*="sm:h-"])):is(button, a, [data-slot]):not(
+      [data-chat-composer-form] *
+    ) {
+    height: 24px;
+  }
+  [class~="sm:min-h-7"]:is(button, [data-slot]):not([data-chat-composer-form] *) {
+    min-height: 24px;
+  }
+  [class~="sm:min-h-8"][class*="py-["]:is(button, [data-slot]):not([data-chat-composer-form] *) {
+    padding-block: 4px;
+  }
+  :is([class~="sm:size-7"], [class~="size-7"]:not([class*="sm:size-"])):is(button, a, [data-slot]):not(
+      [data-chat-composer-form] *
+    ) {
+    width: 24px;
+    height: 24px;
+  }
+  :is([class~="sm:h-9"], [class~="h-9"]:not([class*="sm:h-"])):is(button, a, [data-slot]):not(
+      [data-chat-composer-form] *, [data-sidebar-row]
+    ) {
+    height: 32px;
+  }
+  input[class~="sm:h-7.5"]:not([data-chat-composer-form] *) {
+    height: 26px;
+    line-height: 26px;
+  }
+  input[class~="sm:h-6.5"]:not([data-chat-composer-form] *) {
+    height: 22px;
+    line-height: 22px;
+  }
+}
+[data-slot="kbd"][class~="h-5"]:not([data-chat-composer-form] *) {
+  height: 18px;
+}
+/* Capitals stand half to one pixel above the middle of an even box; uneven paddings bring them down. */
+[data-slot="command-item"] {
+  min-height: 28px;
+  padding-block: 5.5px 4.5px;
+}
+[data-slot="command-item"] [data-slot="kbd"][class~="h-5"] {
+  padding-top: 1px;
+}
+/* Internal: the chips under Customize, for the rows of the sidebar. */
+[data-slot="dialog-popup"] span[class~="h-7"][class~="rounded-md"][class~="border"][class~="bg-background"] {
+  height: 24px;
+  padding-top: 1px;
+}
+[data-slot="select-item"] {
+  min-height: 24px;
+  padding-block: 4px 2px;
+}
+[data-slot="select-list"] {
+  padding: 4px;
+}
+/* Internal: the palette's scrollbar takes the place of the right margin, so the highlight is as far
+   from both edges with it as without it. */
+[data-slot="command-list"] [class~="overscroll-y-contain"]:has(> .legend-list-content-container) {
+  --app-scrollbar-width: 7px;
+  scrollbar-gutter: stable;
+}
+[data-slot="command-list"] .legend-list-content-container {
+  padding-inline-end: 0 !important;
+}
+/* Dialog buttons; the app pulls every leading icon 2px to the left, which only suits a narrow one. */
+:is([data-slot="dialog-popup"], [data-slot="alert-dialog-popup"])
+  [data-slot="button"][class~="sm:h-8"]:not([data-settings-page-scroll] *) {
+  padding-top: 1px;
+}
+:is([data-slot="dialog-popup"], [data-slot="alert-dialog-popup"])
+  [data-slot="button"]:not([class*=" size-"], [class*="sm:size-"], [data-settings-page-scroll] *)
+  > svg:first-child:not(.lucide-plus) {
+  margin-inline-start: -0.875px;
+}
+[data-slot="toggle-group"][class~="p-0.5"] {
+  padding: 1.5px;
+}
+/* Small icon buttons (reset, info, copy) are 14-17px with the smaller unit. */
+[data-slot="button"][class*="size-"] {
+  min-width: 20px;
+}
+/* Internal: a button that also opens or closes something carries that part's data-slot, so the
+   second selector finds buttons by their class names. */
+[data-slot="button"],
+[class~="rounded-[var(--control-radius)]"][class~="font-medium"] {
+  font-weight: 400;
+}
+/* The keyboard focus ring is a box shadow too, so it must be left alone. */
+[data-slot="button"]:not(:focus-visible),
+[class~="rounded-[var(--control-radius)]"][class~="font-medium"]:not(:focus-visible) {
+  box-shadow: none;
+}
+[data-settings-page-scroll] button[class~="size-5"][class~="relative"]::after {
+  content: "";
+  position: absolute;
+  inset: -2px; /* the 18px reset button gets a 22px click area; its look is unchanged */
+}
+[data-slot="button"]:active {
+  scale: 1 !important;
+}
+/* Internal: the app gives each button a layer of its own for that press effect. Such a layer is
+   rounded to whole pixels by itself, which puts labels and icons up to 1px off their row. */
+[class*="will-change-[scale]"] {
+  will-change: auto;
+}
+/* Internal: utility class names tell the outlined and the solid variant apart. */
+:is(button, a)[class~="border-input"],
+[data-slot="button"][class~="border-input"],
+[data-slot="select-trigger"][class~="border-input"] {
+  background-color: var(--cc-control);
+  border-color: var(--cc-control-line);
+}
+:is(button, a)[class~="border-input"]:hover,
+[data-slot="button"][class~="border-input"]:hover,
+[data-slot="select-trigger"][class~="border-input"]:hover {
+  background-color: var(--cc-hover);
+  border-color: var(--cc-select-line);
+}
+[data-slot="button"][class~="bg-primary"],
+:is(button, a)[class~="font-medium"][class~="bg-primary"] {
+  font-weight: 600;
+}
+[data-slot="select-trigger"] {
+  min-height: 24px;
+}
+[data-slot="select-trigger"]:not(:focus-visible) {
+  box-shadow: none !important;
+}
+[data-slot="select-trigger"][class~="border-input"]:focus-visible {
+  border-color: var(--ring);
+}
+[data-slot="toggle"][data-pressed] {
+  background-color: var(--cc-select) !important;
+  color: var(--foreground);
+}
+[data-slot="switch"] {
+  border-radius: 2px;
+  outline: 1px solid var(--cc-control-line);
+  outline-offset: 0;
+}
+[data-slot="switch"][data-checked] {
+  outline-color: var(--primary);
+}
+[data-slot="switch"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="switch-thumb"] {
+  border-radius: 1px !important;
+}
+/* The unit is smaller, the pointer is not: a 20px high hit area. */
+[data-slot="switch"] {
+  position: relative;
+}
+[data-slot="switch"]::before {
+  content: "";
+  position: absolute;
+  inset: -5px -3px;
+}
+/* Menus: Explorer-like rows with a clear highlight. */
+[data-slot="menu-item"],
+[data-slot="select-item"],
+[data-slot="combobox-item"] {
+  border-radius: 0;
+}
+[data-slot="menu-item"][data-highlighted]:not([data-variant="destructive"]),
+[data-slot="select-item"][data-highlighted],
+[data-slot="combobox-item"][data-highlighted] {
+  background-color: var(--cc-select) !important;
+}
+
+/* Internal: small print set at 45-80% of the muted color falls under 4.5:1; use it in full. */
+[class*=" text-muted-foreground/"],
+[class^="text-muted-foreground/"] {
+  color: var(--muted-foreground);
+}
+/* Warning, success and error signs in the color of their words, which has more contrast. */
+[data-type="error"] [data-slot="toast-icon"] > svg {
+  color: var(--destructive-foreground);
+}
+svg[class~="text-warning"],
+[data-type="warning"] [data-slot="toast-icon"] > svg {
+  color: var(--warning-foreground);
+}
+[data-type="success"] [data-slot="toast-icon"] > svg {
+  color: var(--success-foreground);
+}
+[data-sidebar="menu-button"]:not([data-active="true"], :hover) {
+  color: var(--sidebar-muted-foreground);
+}
+
+/* ---------- 4. Sidebar ---------- */
+[data-slot="sidebar-inner"] {
+  border-inline-end: 1px solid var(--cc-line);
+}
+[data-sidebar="menu-button"] {
+  font-weight: 400;
+}
+[data-sidebar="menu-button"]:hover {
+  background-color: var(--cc-hover);
+}
+[data-sidebar="menu-button"][data-active="true"] {
+  background-color: var(--cc-select);
+  box-shadow: inset 0 0 0 1px var(--cc-select-line);
+}
+[data-slot="sidebar-inner"] [data-sidebar="footer"] {
+  border-top: 1px solid var(--cc-line);
+  padding-block: 3px;
+}
+/* The button that hides the sidebar, in one column with the search icon, titles and wheel. */
+[data-slot="sidebar-trigger"] {
+  left: -2px;
+}
+[aria-label="T3 Code home"] {
+  height: 24px;
+}
+/* Internal: the search row, as tight as the top bar above it. */
+[data-slot="sidebar-inner"] [data-sidebar="group"][class~="z-[1]"] {
+  padding-block: 1px;
+}
+[data-slot="sidebar-inner"] [data-sidebar="group"][class~="z-[1]"] > [class~="isolate"],
+[data-slot="sidebar-inner"] [data-sidebar="group"][class~="z-[1]"] div[class~="isolate"][class~="gap-1"] {
+  padding-inline-end: 2.75px; /* "new thread" stands over the status icons */
+}
+/* Rows are plain lines, like the settings menu: no cards and no separators. */
+[data-thread-item] {
+  padding-block: 0 !important;
+}
+[data-sidebar-row] {
+  border-radius: 0 !important;
+}
+[data-sidebar-row]:hover {
+  background-color: var(--cc-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--cc-hover-line);
+}
+[data-sidebar-row][aria-current] {
+  background-color: var(--cc-select) !important;
+  box-shadow: inset 0 0 0 1px var(--cc-select-line) !important;
+}
+[data-sidebar-row][aria-current]:hover {
+  box-shadow: inset 0 0 0 1px var(--cc-link) !important;
+}
+[data-sidebar-row]:active:not(:has(button:active)) {
+  background-color: var(--cc-select) !important;
+}
+[data-sidebar-row]:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring) !important;
+}
+/* High contrast themes drop backgrounds and shadows, so mark the current item with an outline. */
+@media (forced-colors: active) {
+  [data-sidebar-row][aria-current]:not(:focus-visible),
+  [data-sidebar="menu-button"][data-active="true"]:not(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  [data-sidebar="menu-button"][data-active="true"][data-active="true"][data-active="true"] {
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+  [data-sidebar="menu-button"][data-active="true"] * {
+    color: inherit !important;
+  }
+}
+/* No strips between the rows where a click does nothing. */
+ul:has(> [data-thread-item]) {
+  row-gap: 0;
+}
+/* The pin is 11px; clicks count in a 20px square around it. */
+[data-sidebar-row] [class~="group/unpin"] {
+  position: relative;
+}
+[data-sidebar-row] [class~="group/unpin"]::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+/* Internal: two-line thread rows for the stock row layout (project on top, title in the middle).
+   Line 1 is title + status, line 2 is project + machine + badges, so nothing is dropped.
+   Row layouts edited in Settings > Appearance do not match and keep their own lines. */
+[data-testid="sidebar-row-card"] > div {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 3px var(--sidebar-row-content-inset) !important;
+}
+[data-thread-item]:has(> [data-testid="sidebar-row-card"]) {
+  content-visibility: visible;
+}
+[data-testid="sidebar-row-card"] > div:has(> div:nth-child(2) > :is(span.text-start, input)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(max-content, 0fr) auto;
+  column-gap: 6px;
+  align-items: center;
+}
+[data-testid="sidebar-row-card"] > div:has(> div:nth-child(2) > :is(span.text-start, input)) > div:first-child {
+  display: contents;
+}
+[data-testid="sidebar-row-card"]
+  > div:has(> div:nth-child(2) > :is(span.text-start, input))
+  > div:first-child
+  > :first-child {
+  grid-area: 2 / 1;
+  min-height: 16px;
+}
+[data-testid="sidebar-row-card"]
+  > div:has(> div:nth-child(2) > :is(span.text-start, input))
+  > div:first-child
+  > :nth-child(2) {
+  grid-area: 1 / 3;
+  align-self: start;
+  height: 1.25rem;
+}
+[data-testid="sidebar-row-card"] > div > div:nth-child(2):has(> :is(span.text-start, input)) {
+  grid-area: 1 / 1 / 2 / 3;
+  margin-top: 0;
+  width: 0;
+  min-width: 100%;
+  min-height: 18px;
+}
+/* Renaming: the text stays where the title was. */
+[data-testid="sidebar-row-card"] input[class~="px-1"] {
+  margin-inline: calc(var(--spacing) * -1);
+}
+[data-testid="sidebar-row-card"]
+  > div:has(> div:nth-child(2) > :is(span.text-start, input))
+  > div:nth-child(3) {
+  grid-area: 2 / 2 / 3 / 4;
+  justify-self: end;
+  margin-top: 0;
+  max-width: 8.5rem;
+}
+/* The empty spacer on line 2 would take a share of the machine name's width. */
+[data-testid="sidebar-row-card"]
+  > div:has(> div:nth-child(2) > :is(span.text-start, input))
+  > div:nth-child(3)
+  > span:empty {
+  display: none;
+}
+/* Simplified row layout (title and time on top, project below): the title gets the whole line.
+   The two lines sit close together and apart from the next row, so no separator is needed. */
+[data-testid="sidebar-row-card"] > div:has(> div:first-child > div > :is(span.text-start, input)) {
+  padding-block: 5px !important;
+}
+[data-testid="sidebar-row-card"] > div > div:first-child:has(> div > :is(span.text-start, input)) {
+  height: 18px;
+}
+[data-testid="sidebar-row-card"]
+  > div
+  > div:first-child:has(> div > :is(span.text-start, input))
+  + div {
+  height: 16px;
+  margin-top: 0;
+}
+/* In both layouts Snooze and Settle appear on the second line, so hovering never shortens the
+   title. A card with a single line keeps them in the time's place, as the app has it. */
+[data-testid="sidebar-row-card"]
+  > div:has(
+    > div:first-child > div > :is(span.text-start, input),
+    > div:nth-child(2) > :is(span.text-start, input)
+  ):has(> div:nth-child(2))
+  [class~="group/sidebar-status-slot"]
+  > span:first-child {
+  position: static !important;
+  opacity: 1 !important;
+}
+[data-testid="sidebar-row-card"]
+  > div:has(
+    > div:first-child > div > :is(span.text-start, input),
+    > div:nth-child(2) > :is(span.text-start, input)
+  ):has(> div:nth-child(2))
+  [class~="group/sidebar-status-slot"]
+  > span:first-child
+  + span:not([role]) {
+  position: absolute !important;
+  inset: 100% 0 auto auto;
+  height: 21px; /* to the bottom of the row; the labels line up with the project name */
+}
+[data-testid="sidebar-row-card"]
+  > div:has(> div:nth-child(2) > :is(span.text-start, input))
+  [class~="group/sidebar-status-slot"]
+  > span:first-child
+  + span:not([role]) {
+  height: 19px;
+}
+[data-testid="sidebar-row-card"]
+  > div:has(> div:first-child > div > :is(span.text-start, input)):has(> div:nth-child(2))
+  [class~="group/sidebar-status-slot"]
+  > span:first-child
+  + span:not([role])
+  > button {
+  padding-bottom: 5px;
+}
+[data-testid="sidebar-row-card"]
+  > div:has(> div:nth-child(2) > :is(span.text-start, input))
+  [class~="group/sidebar-status-slot"]
+  > span:first-child
+  + span:not([role])
+  > button {
+  padding-bottom: 5px;
+}
+[data-testid="sidebar-row-card"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open])))
+  > div:has(> div:first-child > div > :is(span.text-start, input))
+  > div:nth-child(2) {
+  padding-inline-end: 6rem;
+}
+/* Snooze opens a menu, so the 20px minimum above would push its clock below Settle's check. */
+[data-sidebar-row] [data-slot="menu-trigger"],
+[data-sidebar-row] [class~="group/sidebar-status-slot"] button {
+  min-height: 0;
+}
+/* What follows the first item there steps aside, rather than being squeezed to a letter or two. */
+[data-testid="sidebar-row-card"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open]))):has(
+    [class~="group/sidebar-status-slot"] > span + span > button
+  )
+  > div:has(> div:first-child > div > :is(span.text-start, input))
+  > div:nth-child(2)
+  > span:is([class~="flex"], [class~="inline-flex"]):not(:first-child, :has(button, a)) {
+  display: none;
+}
+/* On the stock layout's second line they take the place of the machine and the provider, which the
+   hover card repeats. Pull request, issue and terminal buttons stay, just left of them. */
+[data-testid="sidebar-row-card"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open]))):has(
+    [class~="group/sidebar-status-slot"] > span + span > button
+  )
+  > div:has(> div:nth-child(2) > :is(span.text-start, input))
+  > div:nth-child(3) {
+  box-sizing: border-box;
+  min-width: 6rem;
+  max-width: none;
+  padding-inline-end: 6rem;
+}
+[data-testid="sidebar-row-card"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open]))):has(
+    [class~="group/sidebar-status-slot"] > span + span > button
+  )
+  > div:has(> div:nth-child(2) > :is(span.text-start, input))
+  > div:nth-child(3)
+  > :not(button, a, :has(button, a)) {
+  display: none;
+}
+/* The same when that line has nothing but the project. */
+[data-testid="sidebar-row-card"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open])))
+  > div:has(> div:nth-child(2) > :is(span.text-start, input)):not(:has(> div:nth-child(3)))
+  > div:first-child
+  > :first-child {
+  padding-inline-end: 6rem;
+}
+/* The hover card is where a cut title can be read, so it must not cut it again. */
+[data-slot="tooltip-popup"] [class~="max-w-80"] > .truncate:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* Titles are the same strength in every row; the app fades read, settled and working ones. */
+[data-sidebar-row] span.text-start {
+  color: var(--sidebar-foreground) !important;
+}
+[data-sidebar-row]:not([aria-current]) {
+  opacity: 1;
+}
+/* A pin or a draft pen in front of the title would break the left edge the eye follows. */
+[data-sidebar-row] [class~="group/unpin"],
+[data-sidebar-row] [data-testid^="sidebar-draft-indicator"] {
+  order: 1;
+}
+
+/* Status. Internal: read from the color class, the only trace the state leaves in the markup.
+   The icon comes last, so all icons share one column at the right edge. */
+[data-sidebar-row] span[class~="font-medium"][class~="gap-1"]:not([role]) {
+  gap: 4px;
+  width: 14px;
+  height: 20px;
+  justify-content: flex-end;
+  white-space: nowrap;
+  overflow: clip; /* the word is cut off to the left of the icon, but stays readable to software */
+}
+[data-sidebar-row] span[class~="font-medium"][class~="gap-1"]:not([role]) > svg {
+  order: 1;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+/* The icon stays while Snooze and Settle show: they sit to its left instead of replacing it. */
+[data-sidebar-row] span:has(> span[class~="font-medium"][class~="gap-1"]:not([role]) > svg) {
+  position: static !important;
+  order: 1;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+[data-sidebar-row]:hover
+  span:has(> span[class~="font-medium"][class~="gap-1"]:not([role]) > svg)
+  + span {
+  position: static;
+  margin-inline-end: 0;
+}
+/* One-line rows have no second line for Snooze and Settle, so they take the place of the time or
+   the finished check, at the width it had: the title keeps its size. Any other state (failed,
+   working, waiting for you) moves to the empty margin in front of the title. */
+[data-testid="sidebar-row-folder"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open])))
+  span[class~="ml-auto"][class~="min-w-8"] {
+  position: static;
+}
+[data-testid="sidebar-row-folder"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open])))
+  span[class~="ml-auto"][class~="min-w-8"]
+  > span:first-child {
+  position: static !important;
+}
+[data-testid="sidebar-row-folder"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open])))
+  span[class~="ml-auto"][class~="min-w-8"]
+  > span:first-child:has(> span[class~="text-success-foreground"][class~="gap-1"]) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+[data-testid="sidebar-row-folder"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open])))
+  span[class~="ml-auto"][class~="min-w-8"]
+  > span:first-child
+  + span:not([role]) {
+  position: absolute !important;
+  inset: 0 5px 0 auto;
+  margin: 0;
+}
+[data-testid="sidebar-row-folder"]
+  span[class~="ml-auto"][class~="min-w-8"]
+  > span:first-child
+  + span:not([role])
+  > button {
+  justify-content: center;
+  width: 20px;
+  padding: 0;
+}
+[data-testid="sidebar-row-folder"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open])))
+  span[class~="ml-auto"][class~="min-w-8"]
+  > span:first-child:has(
+    > span[class~="font-medium"][class~="gap-1"]:not([role], [class~="text-success-foreground"]) > svg
+  ) {
+  position: absolute !important;
+  inset: 0 auto 0 4px;
+  align-items: center;
+}
+/* Resting on the icon there spells the state out in place of the title. */
+[data-testid="sidebar-row-folder"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open])))
+  span[class~="font-medium"][class~="gap-1"]:not([role], [class~="text-success-foreground"]) {
+  width: auto;
+  overflow: visible;
+  clip-path: inset(0 calc(100% - 12px) 0 0);
+}
+[data-testid="sidebar-row-folder"]:is(:hover, :has(button:is(:focus-visible, [data-popup-open])))
+  span[class~="font-medium"][class~="gap-1"]:not([role], [class~="text-success-foreground"])
+  > svg {
+  order: 0;
+  width: 12px;
+  height: 12px;
+}
+[data-testid="sidebar-row-folder"]:hover
+  span[class~="font-medium"][class~="gap-1"]:not([role], [class~="text-success-foreground"]):hover {
+  clip-path: inset(0);
+  transition: clip-path 0s 0.4s;
+}
+[data-testid="sidebar-row-folder"]:has(
+    span[class~="font-medium"][class~="gap-1"]:not([role], [class~="text-success-foreground"]):hover > svg
+  )
+  span.text-start {
+  opacity: 0;
+  transition: opacity 0s 0.4s;
+}
+/* Pointing at the icon spells the status out, in the app's language. The word grows to the left
+   over the actions, which step aside, so nothing in the row moves. */
+[data-sidebar-row] span[class~="font-medium"][class~="gap-1"]:not([role]):hover {
+  overflow: visible;
+}
+[data-sidebar-row]:not([data-testid="sidebar-row-folder"])
+  span:has(> span[class~="font-medium"][class~="gap-1"]:not([role]):hover > svg)
+  + span {
+  opacity: 0 !important;
+}
+/* On two-line cards the actions are not in the way, so the title makes the room. */
+[data-testid="sidebar-row-card"] span[class~="font-medium"][class~="gap-1"]:not([role]):hover {
+  width: auto;
+}
+[data-testid="sidebar-row-card"]
+  [class~="group/sidebar-status-slot"]
+  > span:first-child
+  + span:not([role]) {
+  transition: none;
+}
+/* Finished: a gray check without a disc. Failed: a triangle. Both are drawn as masks in place of
+   the app's icons, which are filled discs that differ mostly by color at this size. */
+:root {
+  --cc-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m4.5 12.5 5 5 10-11' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cc-triangle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5a1.5 1.5 0 0 1 1.3.8l10 18a1.5 1.5 0 0 1-1.3 2.2H2a1.5 1.5 0 0 1-1.3-2.2l10-18A1.5 1.5 0 0 1 12 1.5ZM10.6 8.5v6.8h2.8V8.5ZM10.6 17v2.7h2.8V17Z'/%3E%3C/svg%3E");
+  --cc-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-dasharray='4.5 2.96'/%3E%3C/svg%3E");
+}
+[data-sidebar-row] [class~="gap-1"][class~="text-success-foreground"] {
+  --cc-icon: var(--cc-check);
+  color: var(--cc-quiet);
+}
+[data-sidebar-row] [class~="gap-1"][class~="text-error-foreground"] {
+  --cc-icon: var(--cc-triangle);
+}
+/* A closed project shows its most urgent state as a colored dot. Use the same shapes there. */
+[data-project-folder] > span[class~="size-1.5"] {
+  width: 14px;
+  height: 14px;
+}
+[data-project-folder] > span[class~="bg-error"] {
+  border-radius: 0;
+  background: var(--error-foreground);
+  mask: var(--cc-triangle) center / 100% no-repeat;
+}
+[data-project-folder] > span[class~="bg-success"] {
+  border-radius: 0;
+  background: var(--cc-quiet);
+  mask: var(--cc-check) center / 100% no-repeat;
+}
+[data-project-folder] > span[class~="bg-info"] {
+  border-radius: 0;
+  background: var(--info-foreground);
+  mask: var(--cc-ring) center / 100% no-repeat;
+}
+[data-project-folder] > span[class~="bg-warning"] {
+  background: var(--warning-foreground);
+}
+[data-project-folder] > span[class~="bg-warning"]::after {
+  content: "?" / "";
+  display: block;
+  font: 700 11px/14px var(--font-sans);
+  text-align: center;
+  color: var(--sidebar);
+}
+[data-sidebar-row]
+  span[class~="gap-1"]:is([class~="text-success-foreground"], [class~="text-error-foreground"])
+  > svg {
+  background: currentcolor;
+  mask: var(--cc-icon) center / 100% no-repeat;
+}
+[data-sidebar-row]
+  span[class~="gap-1"]:is([class~="text-success-foreground"], [class~="text-error-foreground"])
+  > svg
+  > * {
+  display: none;
+}
+/* Working: the app's dashed ring, turning slowly unless the system asks for less motion. */
+[data-sidebar-row] span[class~="gap-1"][class~="font-medium"][class~="text-info-foreground"] {
+  color: var(--cc-link);
+}
+[data-sidebar-row] span[class~="gap-1"][class~="text-info-foreground"] > svg[class*="dashed"] {
+  stroke-width: 2.8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-sidebar-row] span[class~="gap-1"][class~="text-info-foreground"] > svg[class*="dashed"] {
+    animation: cc-turn 4s linear infinite;
+  }
+}
+@keyframes cc-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Waiting for you (question, approval, action, limit): amber, with a bar at the row's edge. */
+[data-sidebar-row] [class~="gap-1"][class~="text-indigo-600"] {
+  color: var(--warning-foreground);
+}
+[data-sidebar-row]:has(
+    span[class~="gap-1"]:is(
+      [class~="text-indigo-600"],
+      [class~="text-warning-foreground"],
+      [class~="text-guest-foreground"]
+    )
+  ) {
+  background-image: linear-gradient(var(--warning), var(--warning));
+  background-size: 3px 100%;
+  background-repeat: no-repeat;
+}
+[data-sidebar-row]:has(
+    [class~="gap-1"]:is(
+      [class~="text-indigo-600"],
+      [class~="text-warning-foreground"],
+      [class~="text-error-foreground"],
+      [class~="text-guest-foreground"]
+    )
+  )
+  span.text-start {
+  font-weight: 600;
+}
+
+/* Group headings: green and regular weight, like the settings menu. */
+[data-project-folder],
+[data-testid="sidebar-working-header"] > *,
+[data-testid="sidebar-snoozed-header"] > *,
+[data-testid="sidebar-settled-header"] > * {
+  height: 26px;
+}
+[data-project-folder] > span[dir],
+[data-testid="sidebar-working-header"] > * > span:first-child,
+[data-testid="sidebar-snoozed-header"] > * > span:first-child,
+[data-testid="sidebar-settled-header"] > * > span:first-child {
+  font-size: 0.8125rem;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--cc-category);
+}
+[data-testid="sidebar-working-header"],
+[data-testid="sidebar-snoozed-header"],
+[data-testid="sidebar-settled-header"] {
+  height: 36px;
+  margin-inline: 0;
+  padding-top: 10px;
+}
+[data-testid="sidebar-working-header"] > *,
+[data-testid="sidebar-snoozed-header"] > *,
+[data-testid="sidebar-settled-header"] > * {
+  padding-inline: var(--sidebar-row-content-inset);
+}
+/* Invisible marks between the groups pull the next row up by a pixel each; rows here have no gap
+   to make up for that. */
+[data-testid="sidebar-pinned-header"],
+[data-testid="sidebar-pinned-divider"],
+[data-testid="sidebar-active-placeholder"],
+[data-testid="sidebar-settled-placeholder"] {
+  margin-bottom: 0;
+}
+/* Internal: the badge next to the project's own name says nothing new. */
+[data-project-folder] > :first-child:not(span[dir]) {
+  display: none;
+}
+[data-testid="sidebar-project-folder"] {
+  margin-top: 10px;
+}
+/* One-line rows: threads in a project folder, and snoozed or settled ones. */
+[data-testid="sidebar-row-folder"],
+[data-testid="sidebar-row-slim"],
+[data-sidebar-row$=":more"] {
+  height: 26px;
+}
+[data-testid="sidebar-row-folder"] > [class~="min-w-8"] {
+  min-width: 0; /* a check needs less room than the reserved 28px; the title gets the rest */
+}
+[data-thread-item]:has(> [data-testid="sidebar-row-folder"], > [data-testid="sidebar-row-slim"]) {
+  contain-intrinsic-size: auto 26px;
+}
+[data-testid="sidebar-row-folder"],
+[data-sidebar-row^="folder:"][data-sidebar-row$=":more"] {
+  padding-inline: 18px var(--sidebar-row-content-inset);
+}
+[data-testid="sidebar-row-slim"],
+[data-sidebar-row="settled:more"] {
+  padding-inline: var(--sidebar-row-content-inset);
+}
+[data-sidebar-row$=":more"] {
+  font-size: 0.75rem;
+  color: var(--cc-link);
+}
+[data-sidebar-row$=":more"]:hover {
+  text-decoration: underline;
+}
+[data-sidebar-row$=":more"] > svg {
+  display: none;
+}
+
+/* Icons outside the settings window: whole pixel sizes and one line weight, about 1.2px. The
+   smaller unit alone would give 10.5, 12.25 and 15.75px, with lines under 0.8px. */
+svg.lucide:not([data-app-modal] *) {
+  stroke-width: 2;
+}
+svg.lucide:is([class~="size-3"], [class~="size-3.5"]):not([data-app-modal] *) {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.33;
+}
+[data-thread-details-card] svg:is([class~="size-3.5"], [class~="size-4.5"]) {
+  width: 14px;
+  height: 14px;
+  margin-inline: 0; /* one column of icons and one of names */
+  stroke-width: 2;
+}
+[data-thread-details-card] [data-toolbar-control] > svg.lucide-plus[class~="size-3.5"]:first-child {
+  width: 14px;
+  height: 14px;
+  margin-inline-end: -1.5px;
+}
+[data-chat-composer-form] svg.lucide {
+  stroke-width: 1.75; /* 16px icons */
+}
+/* Internal: the footer icons get their names in words, taken from the buttons' own labels, except
+   the settings wheel, which needs none. "Pull requests" is "PRs" and the gift stays an icon until
+   the sidebar is about 380px wide. A warning, undo or update button in the same row needs the
+   space more, so the words wait for that width too. In a wider font a word that does not fit wraps
+   to a second line, which is hidden: it is there in full or not at all. */
+@container (min-width: 14.75rem) {
+  [data-sidebar="footer"] ul:not(:has(> [class~="ms-auto"])) > li {
+    min-width: 24px;
+  }
+  [data-sidebar="footer"]
+    ul:not(:has(> [class~="ms-auto"]))
+    > li
+    > button[data-size="icon"][aria-label]:not(:has(> .lucide-settings, > .lucide-gift)) {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: flex-start;
+    gap: 0 4px;
+    width: auto;
+    max-width: 100%;
+    padding: 0 5px;
+    overflow: hidden;
+  }
+  [data-sidebar="footer"]
+    ul:not(:has(> [class~="ms-auto"]))
+    > li
+    > button[data-size="icon"][aria-label]:not(:has(> .lucide-settings, > .lucide-gift))
+    > svg {
+    height: 28px; /* the picture keeps its size and sits in the middle of the first line */
+  }
+  [data-sidebar="footer"]
+    ul:not(:has(> [class~="ms-auto"]))
+    > li
+    > button[data-size="icon"][aria-label]:not(:has(> .lucide-settings, > .lucide-gift))::after {
+    content: attr(aria-label);
+    flex: none;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    line-height: 28px;
+  }
+  [data-sidebar="footer"]
+    ul:not(:has(> [class~="ms-auto"]))
+    > li
+    > button[data-size="icon"][aria-label]:has(> [class*="git-pull-request"])::after {
+    content: "PRs" / "";
+  }
+}
+@container (min-width: 23.5rem) {
+  [data-sidebar="footer"] ul[data-sidebar="menu"] > li {
+    min-width: 24px;
+  }
+  [data-sidebar="footer"]
+    ul[data-sidebar="menu"]
+    > li
+    > button[data-size="icon"][aria-label]:not(:has(> .lucide-settings)) {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: flex-start;
+    gap: 0 4px;
+    width: auto;
+    max-width: 100%;
+    padding: 0 5px;
+    overflow: hidden;
+  }
+  [data-sidebar="footer"]
+    ul[data-sidebar="menu"]
+    > li
+    > button[data-size="icon"][aria-label]:not(:has(> .lucide-settings))
+    > svg {
+    height: 28px;
+  }
+  [data-sidebar="footer"]
+    ul[data-sidebar="menu"]
+    > li
+    > button[data-size="icon"][aria-label]:not(:has(> .lucide-settings))::after {
+    content: attr(aria-label) / "" !important;
+    flex: none;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    line-height: 28px;
+  }
+}
+
+/* ---------- 5. Header and details ---------- */
+[data-chat-header] {
+  border-bottom: 1px solid var(--cc-line);
+}
+[data-chat-header] nav button {
+  min-height: 24px; /* the project and title buttons are only as tall as their letters */
+}
+[data-chat-header] nav li:first-child button:hover {
+  text-decoration: underline;
+}
+/* The title opens a menu; the sides are shadows, so the text does not move. */
+[data-chat-header] nav button[aria-haspopup="menu"]:is(:hover, [data-popup-open]):not(:focus-visible) {
+  background-color: var(--cc-hover);
+  box-shadow: -4px 0 0 var(--cc-hover), 4px 0 0 var(--cc-hover);
+}
+[data-thread-title-chevron] {
+  opacity: 1 !important; /* internal: the title is a menu, so always show its arrow */
+}
+[data-thread-details-card] {
+  border-color: var(--cc-line) !important;
+}
+[data-thread-details-card] button {
+  font-weight: 400;
+}
+
+/* ---------- 6. Chat ---------- */
+[data-user-message-bubble] {
+  border: 1px solid var(--cc-line);
+}
+/* Internal: sent pictures and file cards, as square as the message above them. */
+[data-timeline-row-kind] :is([class~="rounded-2xl"], [class~="rounded-xl"]) {
+  border-radius: 2px;
+}
+.chat-markdown {
+  line-height: 1.45;
+}
+.chat-markdown :is(p, ul, ol, blockquote, pre, .chat-markdown-table-container) {
+  margin-block: 0.3125rem;
+}
+.chat-markdown .chat-markdown-codeblock {
+  margin-block: 0.4rem;
+}
+.chat-markdown.chat-markdown li > :is(ul, ol) {
+  margin-block: 0.1rem;
+}
+/* A heading belongs to the text under it. */
+.chat-markdown.chat-markdown :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0.125rem;
+}
+/* Space between messages, work rows and dividers. */
+[data-timeline-row-kind][class~="pb-4"] {
+  padding-bottom: 9px;
+}
+[data-timeline-row-kind][class~="pb-2"] {
+  padding-bottom: 5px;
+}
+[data-timeline-row-kind="turn-fold"] > [class~="pb-2"] {
+  padding-block: 0 4px;
+}
+.chat-markdown > :first-child {
+  margin-top: 0;
+}
+.chat-markdown > :last-child {
+  margin-bottom: 0;
+}
+.chat-markdown li + li {
+  margin-top: 0.1rem;
+}
+.chat-markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0.6rem 0 0.125rem;
+  color: var(--cc-heading);
+}
+.chat-markdown h1 {
+  font-size: 1.125rem;
+}
+.chat-markdown h2 {
+  font-size: 1rem;
+}
+.chat-markdown h3 {
+  font-size: 0.9375rem;
+}
+.chat-markdown :is(h4, h5, h6) {
+  font-size: 0.8125rem;
+}
+.chat-markdown pre {
+  padding: 0.375rem 0.5rem;
+}
+.chat-markdown table {
+  font-size: 0.8125rem;
+}
+.chat-markdown :is(th, td),
+.chat-markdown thead th {
+  padding-block: 0.15rem;
+}
+/* Internal: icons in a line of work or of text, centred on its capitals. The app's fixed offsets
+   are meant for its larger icon box and font. */
+[class*="align-[calc(0.5cap_-_0.75rem)]"] {
+  vertical-align: calc(0.5cap - var(--spacing) * 3);
+}
+[class~="size-[14px]"][class~="[vertical-align:-0.125em]"] {
+  vertical-align: calc(0.5cap - 7px);
+}
+.chat-markdown a:not(.chat-markdown-file-link):is(:hover, :focus-visible) {
+  background-image: none;
+  text-decoration: underline;
+}
+/* Internal: actions the app shows permanently on touch screens and only on hover elsewhere
+   (copy, edit, retry...). Their space is already reserved, so showing them covers nothing. */
+[class~="pointer-coarse:opacity-100"]:not([class~="absolute"], [aria-disabled="true"]) {
+  opacity: 1;
+}
+
+/* Internal: the icon of a failed tool call is drawn at 40% and then 70% strength, under 2:1. */
+[class~="text-tool-error-icon/40"] {
+  color: var(--error-foreground);
+}
+[class~="text-tool-error-icon/40"] > [class~="opacity-70"] {
+  opacity: 1;
+}
+
+/* ---------- 7. Composer ---------- */
+/* Its attachment and banner geometry mixes rem constants with the unit, so keep the stock unit
+   and tighten only the visible padding. */
+[data-chat-composer-form] {
+  --spacing: 0.25rem;
+}
+[data-slot="composer-host"]::after,
+[data-chat-composer-main-surface]::after {
+  border-color: var(--cc-control-line) !important;
+}
+[data-slot="composer-host"]:focus-within::after,
+[data-chat-composer-main-surface]:focus-within::after {
+  border-color: var(--ring) !important;
+}
+[data-chat-composer-body] {
+  padding: 8px 10px 4px !important;
+}
+[data-chat-composer-footer] {
+  padding: 0 4px 3px !important; /* the send button is 5px from both edges */
+}
+[data-chat-composer-footer] > div:first-child > button {
+  vertical-align: top;
+}
+/* Internal: the name of an answer, level with its circle and its number. */
+[data-chat-composer-form] button > [class~="gap-0.5"] > [class~="text-sm"][class~="font-medium"] {
+  line-height: 20px;
+}
+[data-chat-composer-footer] button {
+  border-radius: 2px !important;
+  font-weight: 400;
+}
+/* Internal: the send arrow and everything that takes its place (stop, resume, queue, update,
+   loading) have one size, so nothing moves when they swap. Text buttons such as Submit keep their
+   own width, and Stop is as high as Submit when it stands next to it. */
+[data-chat-composer-form] button[class~="rounded-full"]:is([class~="w-9"], [class~="bg-destructive/90"]) {
+  width: 34px;
+  height: 26px;
+  scale: 1 !important;
+  border-radius: 2px !important;
+}
+[data-chat-composer-form] button[class~="rounded-full"][class~="bg-destructive/90"][class~="sm:size-7"] {
+  height: 28px;
+}
+
+/* ---------- 8. Settings ---------- */
+/* Internal: the settings window leaves 40px of unused margin on each side. */
+:has(> [data-app-modal]) {
+  padding: max(12px, var(--app-modal-titlebar-height, 0px)) 12px 12px !important;
+}
+[data-workspace-area="settings-nav"] {
+  width: 12.5rem;
+}
+[data-workspace-area="settings-nav"] ul {
+  gap: 0;
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"][data-sidebar="menu-button"] {
+  height: auto; /* search results have two lines */
+  min-height: 24px;
+  padding-block: 0;
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:not([data-active="true"]) {
+  color: var(--cc-link);
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"]:hover > span {
+  text-decoration: underline;
+}
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"][data-active="true"] {
+  color: var(--sidebar-foreground);
+}
+[data-workspace-area="settings-nav"] h3 {
+  font-size: 0.8125rem;
+  line-height: 17.5px; /* with its 3.5px paddings: whole pixels */
+  font-weight: 400;
+  color: var(--cc-category);
+}
+/* Internal: one icon color per group, so the list can be scanned by color. */
+[data-workspace-area="settings-nav"] [data-sidebar="menu-button"] > svg {
+  color: var(--cc-link);
+}
+[data-workspace-area="settings-nav"] div:has(> [role="group"]):nth-of-type(2) svg {
+  color: var(--cc-icon-2);
+}
+[data-workspace-area="settings-nav"] div:has(> [role="group"]):nth-of-type(3) svg {
+  color: var(--cc-icon-3);
+}
+[data-workspace-area="settings-nav"] div:has(> [role="group"]):nth-of-type(4) svg {
+  color: var(--cc-category);
+}
+[data-settings-page-scroll] > div {
+  gap: 16px;
+  padding: 10px 16px 24px;
+}
+[data-settings-page-scroll] section > * {
+  margin-block: 0;
+}
+[data-settings-page-scroll] section > [data-settings-scroll-target]:not([data-slot="settings-group"]) {
+  min-height: 24px;
+  padding: 0 10px 2px;
+}
+/* One left and right edge for everything on a page: 10px, of which 1px is the group's border. */
+[data-settings-page-scroll] [class~="px-3"][class~="sm:px-4"] {
+  padding-inline: 10px;
+}
+[data-settings-page-scroll]
+  [data-slot="settings-group"][class~="border"]
+  [class~="px-3"][class~="sm:px-4"] {
+  padding-inline: 9px;
+}
+[data-settings-page-scroll] button[class~="py-1.5"] {
+  padding-block: 5px;
+}
+/* Control Panel hierarchy: size and color instead of boxes and bold. */
+[data-settings-page-scroll] section h2 {
+  min-height: 24px;
+  font-size: 0.9375rem;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--cc-category);
+}
+/* Internal: "Color scheme" and "Themes" are drawn by other markup than the headings below them. */
+[data-settings-page-scroll] h3[class~="text-base"][class~="font-semibold"] {
+  min-height: 24px;
+  font-size: 0.9375rem;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--cc-category);
+}
+/* Internal: the small arrow beside a keybinding's condition, 2.7:1 in light. */
+[data-slot="settings-row"] button > svg[class~="opacity-60"] {
+  opacity: 0.85;
+}
+[data-app-modal] ol > [aria-current="page"] {
+  color: var(--cc-heading);
+}
+/* No card: groups are held together by tight rows and set apart by the wider gap above. */
+[data-settings-page-scroll] [data-slot="settings-group"][class~="border"] {
+  background: transparent;
+  border-color: transparent;
+}
+[data-slot="settings-row"] {
+  padding: 4px 8px;
+}
+[data-slot="settings-row"]:hover {
+  background-color: color-mix(in srgb, var(--cc-hover) 55%, transparent);
+  box-shadow: inset 0 0 0 1px var(--cc-hover-line);
+}
+/* Internal: two columns of sections when the window is at least 1440px wide. Columns keep the
+   document order (down the first, then the second), so Tab still follows the reading order.
+   Pages with fewer than three sections, a data table, or a list and detail pane stay in one. */
+@media (min-width: 1440px) {
+  [data-app-modal] {
+    max-width: 100rem !important;
+  }
+  [data-settings-page-scroll]
+    > div:has(> section ~ section ~ section):not(:has([data-provider-detail], table)) {
+    display: block;
+    max-width: none;
+    columns: 2;
+    column-gap: 40px;
+  }
+  [data-settings-page-scroll]
+    > div:has(> section ~ section ~ section):not(:has([data-provider-detail], table))
+    > * {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+  [data-settings-page-scroll]
+    > div:has(> section ~ section ~ section):not(:has([data-provider-detail], table))
+    > :not(section) {
+    column-span: all;
+  }
+}
+[data-slot="settings-row"] > div:first-child {
+  row-gap: 4px;
+}
+[data-slot="settings-row"] > div:first-child > div:first-child > * {
+  margin-block: 0;
+}
+/* Internal: "When" and its condition, in Keybindings, share one baseline. */
+[data-slot="settings-row"]
+  span[class~="h-6"][class~="items-center"]:has(> span + [data-slot="popover-trigger"]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  align-items: baseline;
+  place-content: center start;
+  column-gap: 2px;
+}
+[data-slot="settings-row"] h3 {
+  font-weight: 400;
+}
+/* Internal: a title with its own icon is an inline box, which made its line 2px too high. */
+[data-slot="settings-row"] h3 > [class~="inline-flex"] {
+  vertical-align: top;
+}
+[data-slot="settings-row"] h3 ~ span {
+  opacity: 1; /* internal: "where does this value come from" marker, hidden until hover */
+}
