@@ -5,7 +5,7 @@
 
 # T3 Code compact themes
 
-Six dense, desktop-style themes for T3 Code, each with a light and a dark version.
+Six dense, desktop-style themes for [T3 Code](https://github.com/pingdotgg/t3code), each with a light and a dark version.
 
 ## Why
 
@@ -20,7 +20,14 @@ Dense does not mean cramped. There is still some padding, there are still icons,
   <img src="assets/before-after-light.png" alt="The same T3 Code window before, with the stock theme, and after, with the Basic theme">
 </picture>
 
-<!-- numbers -->
+Same data, same 1280x800 window, with the Working section off on both sides:
+
+| | Stock | Basic |
+|---|---|---|
+| Whole threads visible | 7 | **16** |
+| Whole rows visible in Settings > General | 7 | **12** |
+| Top bar | 52 px | **30 px** |
+| Height of the same long answer | 546 px | **393 px** |
 
 Full-size pictures: [stock T3 Code](screenshots/stock.png) and [Basic](screenshots/basic-full.png).
 
